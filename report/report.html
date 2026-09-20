@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Εφαρμογή Διαχείρισης Εκδηλώσεων και Ηλεκτρονικών Κρατήσεων</title>
+<!-- <style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+  body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.55; color: #16181f; }
+  h1 { font-size: 17pt; color: #14161f; border-bottom: 2px solid #b07d25; padding-bottom: 5px;
+       margin-top: 0; page-break-after: avoid; }
+  h2 { font-size: 12.5pt; color: #1e2130; margin-top: 18px; margin-bottom: 6px; page-break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #2c3040; margin-top: 13px; margin-bottom: 4px; page-break-after: avoid; }
+  p { margin: 6px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; text-align: justify; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt;
+         background: #f1f3f7; padding: 1px 3px; border-radius: 2px; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: #14161f;
+        color: #e8e6e1; padding: 9px 11px; border-radius: 4px; line-height: 1.4;
+        white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; }
+  pre.light { background: #f1f3f7; color: #16181f; border-left: 3px solid #b07d25; }
+  table { width: 100%; border-collapse: collapse; margin: 9px 0; font-size: 8.5pt;
+          page-break-inside: avoid; }
+  th { background: #14161f; color: #fff; text-align: left; padding: 5px 7px; font-weight: bold; }
+  td { border-bottom: 1px solid #dfe3ec; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fb; }
+  .chapter { page-break-before: always; }
+  .note { background: #fdf9f0; border-left: 3px solid #b07d25; padding: 8px 11px; margin: 9px 0;
+          font-size: 9pt; }
+  .cover { text-align: center; page-break-after: always; padding-top: 55mm; }
+  .cover .kicker { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt;
+                   letter-spacing: 3px; color: #b07d25; }
+  .cover h1 { font-size: 24pt; border: none; margin: 18px 0 6px 0; line-height: 1.25; }
+  .cover .sub { font-size: 12pt; color: #3f4459; margin-bottom: 40mm; }
+  .cover table { width: 78%; margin: 0 auto; font-size: 10pt; }
+  .cover td { border: none; padding: 5px; }
+  .toc { page-break-after: always; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: ch; }
+  .toc > ol > li { counter-increment: ch; margin: 5px 0; font-weight: bold; font-size: 10.5pt; }
+  .toc > ol > li:before { content: counter(ch) ". "; color: #b07d25; }
+  .toc ol ol { list-style: none; padding-left: 16px; counter-reset: sec; font-weight: normal;
+               font-size: 9.5pt; }
+  .toc ol ol li { counter-increment: sec; margin: 2px 0; color: #3f4459; }
+  .toc ol ol li:before { content: counter(ch) "." counter(sec) " "; color: #767d93; }
+</style> -->
+
+<style>
+  /* ----------------------------------------------------
+     BASE DOCUMENT STYLES
+     ---------------------------------------------------- */
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "DejaVu Sans", sans-serif; 
+    font-size: 10pt; 
+    line-height: 1.55; 
+    color: #16181f; 
+  }
+
+  h1 { font-size: 17pt; color: #14161f; border-bottom: 2px solid #b07d25; padding-bottom: 5px; margin-top: 0; page-break-after: avoid; break-after: avoid; }
+  h2 { font-size: 12.5pt; color: #1e2130; margin-top: 18px; margin-bottom: 6px; page-break-after: avoid; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #2c3040; margin-top: 13px; margin-bottom: 4px; page-break-after: avoid; break-after: avoid; }
+  p { margin: 6px 0; text-align: justify; }
+  ul, ol { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; text-align: justify; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f1f3f7; padding: 1px 3px; border-radius: 2px; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: #14161f; color: #e8e6e1; padding: 9px 11px; border-radius: 4px; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; break-inside: avoid; }
+  pre.light { background: #f1f3f7; color: #16181f; border-left: 3px solid #b07d25; }
+  
+  table { width: 100%; border-collapse: collapse; margin: 9px 0; font-size: 8.5pt; page-break-inside: avoid; break-inside: avoid; }
+  th { background: #14161f; color: #fff; text-align: left; padding: 5px 7px; font-weight: bold; }
+  td { border-bottom: 1px solid #dfe3ec; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fb; }
+  
+  .note { background: #fdf9f0; border-left: 3px solid #b07d25; padding: 8px 11px; margin: 9px 0; font-size: 9pt; page-break-inside: avoid; break-inside: avoid; }
+  .cover { text-align: center; }
+  .cover .kicker { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; letter-spacing: 3px; color: #b07d25; }
+  .cover h1 { font-size: 24pt; border: none; margin: 18px 0 6px 0; line-height: 1.25; }
+  .cover .sub { font-size: 12pt; color: #3f4459; margin-bottom: 30mm; }
+  .cover table { width: 78%; margin: 0 auto; font-size: 10pt; }
+  .cover td { border: none; padding: 5px; }
+
+  /* Table of Contents Styling */
+  .toc { page-break-inside: avoid; break-inside: avoid; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: ch; }
+  .toc > ol > li { counter-increment: ch; margin: 3px 0 !important; font-weight: bold; font-size: 10.5pt; }
+  .toc > ol > li:before { content: counter(ch) ". "; color: #b07d25; }
+  .toc ol ol { list-style: none; padding-left: 16px; counter-reset: sec; font-weight: normal; font-size: 9.5pt; }
+  .toc ol ol li { counter-increment: sec; margin: 1px 0 !important; color: #3f4459; }
+  .toc ol ol li:before { content: counter(ch) "." counter(sec) " "; color: #767d93; }
+  .toc h1 { margin-bottom: 8px !important; }
+
+  /* ----------------------------------------------------
+     SCREEN VIEW ONLY (Simulates PDF output in browser)
+     ---------------------------------------------------- */
+  @media screen {
+    body {
+      background-color: #525659;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    .page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      padding: 20mm 18mm 18mm 18mm;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .cover {
+      padding-top: 45mm;
+    }
+  }
+
+  /* ----------------------------------------------------
+     PRINT / PDF EXPORT ONLY
+     ---------------------------------------------------- */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 15mm 15mm 15mm 15mm; /* Global printable margins */
+    }
+
+    .margin-label,
+  [class*="15mm"],
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+    html, body {
+      width: 100%;
+      height: auto;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Reset container styling for continuous flow */
+    .page {
+      width: 100% !important;
+      min-height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover {
+      padding-top: 25mm !important;
+    }
+
+    .chapter, .toc {
+      page-break-before: always;
+      break-before: page;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+<div class="page cover">
+  <div class="kicker">ΤΕΧΝΟΛΟΓΙΕΣ ΕΦΑΡΜΟΓΩΝ ΔΙΑΔΙΚΤΥΟΥ</div>
+  <h1>Εφαρμογή Διαχείρισης Εκδηλώσεων<br>και Ηλεκτρονικών Κρατήσεων<br>στον Παγκόσμιο Ιστό</h1>
+  <div class="sub">Υποχρεωτική Εργασία &mdash; ΣΤ&rsquo; Εξάμηνο Σπουδών<br>
+  Τμήμα Πληροφορικής &amp; Τηλεπικοινωνιών</div>
+
+  <table>
+    <tr><td style="text-align:right;width:50%"><b>Ονοματεπώνυμο:</b></td>
+        <td style="text-align:left">Θεοχάρης Χρήστος</td></tr>
+    <tr><td style="text-align:right"><b>Αριθμός Μητρώου:</b></td>
+        <td style="text-align:left">1115202300053</td></tr>
+    <tr><td style="text-align:right"><b>Ονοματεπώνυμο:</b></td>
+        <td style="text-align:left">Σίμος Κωνσταντίνος</td></tr>
+    <tr><td style="text-align:right"><b>Αριθμός Μητρώου:</b></td>
+        <td style="text-align:left">1115202300185</td></tr>
+    <tr><td style="text-align:right"><b>Διδάσκων:</b></td>
+        <td style="text-align:left">Δρ. Γ. Χαμόδρακας</td></tr>
+  </table>
+</div>
+
+<div class="page toc">
+<h1>Πίνακας Περιεχομένων</h1>
+<ol>
+  <li>Εισαγωγή
+    <ol><li>Στόχος της εργασίας</li><li>Δομή του παρόντος εγγράφου</li></ol></li>
+  <li>Τεχνολογίες και Αρχιτεκτονική
+    <ol><li>Συνολική αρχιτεκτονική</li><li>Οργάνωση του κώδικα</li>
+        <li>Τεχνολογίες νωτιαίου άκρου</li><li>Τεχνολογίες μετωπιαίου άκρου</li>
+        <li>Κοινός κώδικας και συμβόλαιο δεδομένων</li></ol></li>
+  <li>Σχεδίαση Βάσης Δεδομένων
+    <ol><li>Από το DTD στο σχεσιακό μοντέλο</li><li>Πίνακες και σχέσεις</li>
+        <li>Κλειδιά και αναγνωριστικά</li><li>Σκόπιμη αποκανονικοποίηση</li>
+        <li>Περιορισμοί ακεραιότητας και triggers</li><li>Ευρετήρια και αναζήτηση</li>
+        <li>Migrations και αρχικοποίηση</li></ol></li>
+  <li>Νωτιαίο Άκρο &mdash; REST API
+    <ol><li>Οργάνωση σε modules</li><li>Επισκόπηση των endpoints</li>
+        <li>Επικύρωση εισόδου</li><li>Συναλλαγές και ταυτοχρονισμός</li></ol></li>
+  <li>Ασφάλεια, Αυθεντικοποίηση και Εξουσιοδότηση
+    <ol><li>SSL/TLS</li><li>JSON Web Tokens και refresh tokens</li>
+        <li>Κωδικοί πρόσβασης</li><li>Εξουσιοδότηση: ρόλοι και ιδιοκτησία</li>
+        <li>Λοιπά μέτρα</li></ol></li>
+  <li>Μετωπιαίο Άκρο
+    <ol><li>Δρομολόγηση και κατάσταση</li>
+      <li>Επίπεδο επικοινωνίας με το API</li>
+      <li>Δομή σε components</li>
+      </ol></li>
+  <li>Αντιστοίχιση Απαιτήσεων Εκφώνησης</li>
+  <li>Αλγόριθμος Συστάσεων &mdash; Biased Matrix Factorization
+    <ol><li>Το μοντέλο</li><li>Εκπαίδευση με stochastic gradient descent</li>
+        <li>Ο πίνακας αξιολογήσεων</li><li>Το dataset του eclass</li>
+        <li>Αποθήκευση του μοντέλου</li><li>Παραγωγή συστάσεων</li>
+        <li>Πειραματικά αποτελέσματα</li></ol></li>
+  <li>Εξαγωγή Δεδομένων σε XML και JSON</li>
+  <li>Παραδοχές και Σχεδιαστικές Αποφάσεις</li>
+  <li>Εγκατάσταση και Εκτέλεση</li>
+  <li>Δοκιμές και Επαλήθευση</li>
+  <li>Επίλογος</li>
+</ol>
+</div>
+<div class="page chapter">
+<h1>1. Εισαγωγή</h1>
+
+<h2>1.1 Στόχος της εργασίας</h2>
+<p>Το αντικείμενο της εργασίας είναι η ανάπτυξη μιας εφαρμογής διαχείρισης εκδηλώσεων και
+ηλεκτρονικών κρατήσεων εισιτηρίων, με τη χρήση της αρχιτεκτονικής web browser / web
+server. Κάθε χρήστης αποκτά πρόσβαση αποκλειστικά μέσω προγράμματος περιήγησης, ενώ το σύνολο της
+επιχειρησιακής λογικής και των δεδομένων παραμένει στην πλευρά του εξυπηρετητή.</p>
+
+<p>Η εφαρμογή, σύμφωνα με την εκφώνηση, υποστηρίζει τέσσερις ρόλους: <b>Διαχειριστή</b>, <b>Διοργανωτή</b>,
+<b>Συμμετέχοντα</b> και <b>Επισκέπτη</b>. Με βάση τις απαιτήσεις της 
+εκφώνησης, κάθε εγγεγραμμένος χρήστης μπορεί να ενεργεί ταυτόχρονα τόσο
+ως διοργανωτής, δημιουργώντας δικές του εκδηλώσεις, όσο και ως συμμετέχων, πραγματοποιώντας κρατήσεις
+σε εκδηλώσεις άλλων χρηστών. Ο επισκέπτης, δηλαδή ένας χρήστης που δεν έχει αυθεντικοποιηθεί, μπορεί να
+πλοηγηθεί και να αναζητήσει εκδηλώσεις χωρίς όμως τη δυνατότητα κράτησης.</p>
+
+<p>Πέραν των βασικών λειτουργιών, η εφαρμογή υλοποιεί μηχανισμό διαχείρισης χωρητικότητας και
+διαθεσιμότητας εισιτηρίων με εγγυήσεις ορθότητας, σύστημα μηνυμάτων μεταξύ
+ενός διοργανωτή και ενός συμμετέχοντα, εξαγωγή του συνόλου των εκδηλώσεων σε μορφή XML σύμφωνα με 
+το συγκεκριμένο DTD της εκφώνησης στο eclass καθώς και σε αντίστοιχη μορφή JSON, και τέλος σύστημα 
+συστάσεων βασισμένο στον αλγόριθμο <i>Biased Matrix Factorization</i>, ο οποίος υλοποιήθηκε εξ ολοκλήρου
+εκ του μηδενός.</p>
+
+<h2>1.2 Δομή του παρόντος εγγράφου</h2>
+<p>Το έγγραφο οργανώνεται ως εξής: Το <b>Κεφάλαιο 2</b> παρουσιάζει τη συνολική αρχιτεκτονική και
+τεκμηριώνει τις επιλογές τεχνολογιών. Το <b>Κεφάλαιο 3</b> αναλύει τη σχεδίαση της σχεσιακής βάσης
+δεδομένων, τον τρόπο με τον οποίο το DTD της εκφώνησης απεικονίστηκε σε πίνακες, και τους
+μηχανισμούς ακεραιότητας που χρειάστηκαν. Το <b>Κεφάλαιο 4</b> περιγράφει το REST API. Το <b>Κεφάλαιο 5</b>
+καλύπτει την ασφάλεια, την αυθεντικοποίηση μέσω JSON Web Token και την εξουσιοδότηση ανά ρόλο.
+Το <b>Κεφάλαιο 6</b> αφορά το μετωπιαίο άκρο και τις σχεδιαστικές αποφάσεις που υλοποιήσαμε. Το
+<b>Κεφάλαιο 7</b> αντιστοιχίζει ρητά κάθε απαίτηση της εκφώνησης στο σημείο υλοποίησής της. Το
+<b>Κεφάλαιο 8</b> περιγράφει στον αλγόριθμο συστάσεων. Το <b>Κεφάλαιο 9</b> περιγράφει την εξαγωγή
+δεδομένων. Το <b>Κεφάλαιο 10</b> συγκεντρώνει τις παραδοχές και τις σχεδιαστικές αποφάσεις που κάναμε. Τα
+<b>Κεφάλαια 11 και 12</b> καλύπτουν την εγκατάσταση, την εκτέλεση και τις δοκιμές του προγράμματος. Το
+<b>Κεφάλαιο 13</b> αποτελεί τον επίλογο.</p>
+</div>
+
+<div class="page chapter">
+<h1>2. Τεχνολογίες και Αρχιτεκτονική</h1>
+
+<h2>2.1 Συνολική αρχιτεκτονική</h2>
+<p>Η εφαρμογή ακολουθεί αρχιτεκτονική 3 επιπέδων με διαχωρισμό ευθυνών:</p>
+<ul>
+  <li><b>Επίπεδο δεδομένων</b>: Χρησιμποιείται μια σχεσιακή βάση PostgreSQL, η οποία κατέχει όχι μόνο τα δεδομένα αλλά
+  και ένα σημαντικό μέρος των κανόνων ακεραιότητάς τους (περιορισμοί CHECK, triggers, ευρετήρια).</li>
+  <li><b>Νωτιαίο άκρο</b>: Χρησιμποιείται εξυπηρετητής NestJS που εκθέτει REST API και απεικονίζει το σχεσιακό
+  μοντέλο στο αντίστοιχο αντικειμενοστρεφές του, μέσω του ORM TypeORM.</li>
+  <li><b>Μετωπιαίο άκρο</b>: Υλοποιείται η εφαρμογή μίας σελίδας (SPA) σε React, η οποία καταναλώνει αποκλειστικά
+  το REST API και δεν έχει καμία απευθείας πρόσβαση στη βάση.</li>
+</ul>
+<p>Τα 2 άκρα εκτελούνται σε 2 ξεχωριστές θύρες (3030 και 5173) και επικοινωνούν αποκλειστικά μέσω του
+HTTPS.</p>
+
+<h2>2.2 Οργάνωση του κώδικα</h2>
+<p>Ο κώδικας οργανώνεται σε ένα repository με τη χρήση npm workspaces:</p>
+<pre class="light">tedi/
+├── apps/
+│   ├── api/          Νωτιαίο άκρο (με χρήση NestJS)
+│   └── web/          Μετωπιαίο άκρο (με χρήση React + Vite)
+├── packages/
+│   └── shared/       Κοινοί τύποι και σχήματα επικύρωσης
+├── certs/            Πιστοποιητικά SSL/TLS
+└── dataset/          Το dataset του eclass (το οποίο δεν έχουμε υποβάλλει καθώς υπάρχει στο eclass)</pre>
+<p>Η επιλογή 1 έναντι 2 ανεξάρτητων repositories έγινε ώστε οι τύποι δεδομένων να
+ορίζονται <b>μία φορά</b> στο <code>packages/shared</code> και να χρησιμοποιούνται και από τα δύο
+άκρα.</p>
+
+<h2>2.3 Τεχνολογίες νωτιαίου άκρου</h2>
+<table>
+<tr><th style="width:24%">Τεχνολογία</th><th style="width:20%">Ρόλος</th><th>Αιτιολόγηση επιλογής</th></tr>
+<tr><td><b>NestJS 11</b></td><td>Πλαίσιο εφαρμογής</td>
+<td>Παρέχει δομή σε modules, dependency injection και guards. Οι guards αντιστοιχούν άμεσα στην
+απαίτηση εξουσιοδότησης ανά ρόλο της εκφώνησης.</td></tr>
+<tr><td><b>TypeORM 1.x</b></td><td>ORM</td>
+<td>Απεικονίζει κλάσεις οντοτήτων σε πίνακες, όπως ρητά ζητά η εκφώνηση. Υποστηρίζει συναλλαγές,
+pessimistic locking και migrations, τα οποία χρειαστήκαμε για τη διαχείριση της χωρητικότητας.</td></tr>
+<tr><td><b>PostgreSQL 17</b></td><td>ΣΔΒΔ</td>
+<td>Επιλέχθηκε για την υποστήριξη πραγματικής απομόνωσης συναλλαγών και <code>SELECT ... FOR
+UPDATE</code>, για τα ευρετήρια GIN με <code>tsvector</code> και <code>pg_trgm</code> που στηρίζουν
+την αναζήτηση ελεύθερου κειμένου, και για τη δυνατότητα ορισμού triggers.</td></tr>
+<tr><td><b>Passport / JWT</b></td><td>Αυθεντικοποίηση</td>
+<td>Υλοποίηση της απαίτησης της εκφώνησης για JSON Web Token.</td></tr>
+<tr><td><b>bcrypt</b></td><td>Για το hashing των κωδικών των χρηστών</td>
+<td>Το χρησιμοποιήσαμε επειδή είναι αργός κατακερματισμός με τη χρήση salt, και άρα ανθεκτικός σε επιθέσεις λεξικού  
+σε ένα κανονικό περιβάλλον.</td></tr>
+<tr><td><b>class-validator</b></td><td>Επικύρωση DTO</td>
+<td>Επικύρωση των εισερχόμενων δεδομένων μέσω ενός καθολικού <code>ValidationPipe</code>.</td></tr>
+<tr><td><b>xmlbuilder2</b></td><td>Παραγωγή XML</td>
+<td>Επιτρέπει πλήρη έλεγχο της σειράς των στοιχείων, απαραίτητο για συμμόρφωση με το DTD.</td></tr>
+<tr><td><b>@nestjs/swagger</b></td><td>Τεκμηρίωση API</td>
+<td>Αυτόματη διαδραστική τεκμηρίωση στο endpoint <code>/api/docs</code>.</td></tr>
+<tr><td><b>@nestjs/throttler</b></td><td>Rate limiting</td>
+<td>Περιορισμός ρυθμού σε ευαίσθητα endpoints (όπως η σύνδεση, η εγγραφή και η κράτηση).</td></tr>
+<tr><td><b>@nestjs/schedule</b></td><td>Χρονοπρογραμματισμός των εκδηλώσεων</td>
+<td>Ωριαία μετάβαση των ληγμένων εκδηλώσεων στην κατάσταση COMPLETED.</td></tr>
+</table>
+
+<h2>2.4 Τεχνολογίες μετωπιαίου άκρου</h2>
+<table>
+<tr><th style="width:24%">Τεχνολογία</th><th style="width:20%">Ρόλος</th><th>Αιτιολόγηση επιλογής</th></tr>
+<tr><td><b>React 19</b></td><td>Βιβλιοθήκη UI</td>
+<td>Το framework με το οποίο ήμασταν πιο εξοικειωμένοι.</td></tr>
+<tr><td><b>Vite 8</b></td><td>Build tool / dev server</td>
+<td>Γρήγορη μεταγλώττιση και ενσωματωμένη υποστήριξη HTTPS.</td></tr>
+<tr><td><b>TanStack Router</b></td><td>Δρομολόγηση</td>
+<td>Παρέχει <b>επικυρωμένες και τυποποιημένες παραμέτρους
+αναζήτησης</b>, χάρη στις οποίες όλα τα κριτήρια φιλτραρίσματος της σελίδας αναζήτησης ζουν στη
+διεύθυνση URL και όχι σε τοπική κατάσταση.</td></tr>
+<tr><td><b>TanStack Query</b></td><td>Κατάσταση εξυπηρετητή</td>
+<td>Διαχείριση cache, αυτόματη ακύρωση μετά από μεταβολές, διατήρηση προηγούμενων δεδομένων κατά τη
+σελιδοποίηση.</td></tr>
+<tr><td><b>Tailwind CSS 4</b></td><td>Στυλ</td>
+<td>Διαμόρφωση μέσω CSS (<code>@theme</code>).</td></tr>
+<tr><td><b>Leaflet / react-leaflet</b></td><td>Χάρτης</td>
+<td>Εμφάνιση της τοποθεσίας της εκδήλωσης σε χάρτη OpenStreetMap.</td></tr>
+<tr><td><b>Zod</b></td><td>Επικύρωση σχημάτων</td>
+<td>Κοινά σχήματα με το νωτιαίο άκρο· χρησιμοποιούνται τόσο για την επικύρωση φορμών όσο και για την
+επαλήθευση των αποκρίσεων του API.</td></tr>
+</table>
+
+<h2>2.5 Κοινός κώδικας και συμβόλαιο δεδομένων</h2>
+<p>Το πακέτο <code>@tedi/shared</code> περιέχει τις απαριθμήσεις καταστάσεων
+(<code>EventStatus</code>, <code>BookingStatus</code>, <code>UserStatus</code>,
+<code>UserRole</code>, <code>MessageKind</code>, <code>InteractionSource</code>,
+<code>ModelStatus</code>) και τα σχήματα Zod για κάθε αίτημα και απόκριση. Το ίδιο σχήμα
+χρησιμοποιείται σε τρία σημεία:</p>
+<ol>
+  <li>Στο μετωπιαίο άκρο για επικύρωση της φόρμας πριν την αποστολή·</li>
+  <li>Στο μετωπιαίο άκρο για επαλήθευση της απόκρισης του API (αν η απόκριση δεν ταιριάζει, το
+  σφάλμα εμφανίζεται αμέσως αντί να διαδοθεί ως <code>undefined</code>)·</li>
+  <li>Ως πηγή αλήθειας για τους τύπους TypeScript και των δύο άκρων.</li>
+</ol>
+<p>Οι απαριθμήσεις υλοποιούνται ως αντικείμενα <code>as const</code> και όχι ως TypeScript
+<code>enum</code>, ώστε οι τιμές τους κατά την εκτέλεση να είναι απλές συμβολοσειρές.</p>
+</div>
+<div class="page chapter">
+<h1>3. Σχεδίαση Βάσης Δεδομένων</h1>
+
+<h2>3.1 Από το DTD στο σχεσιακό μοντέλο</h2>
+<p>Το DTD της εκφώνησης περιγράφει μια ιεραρχική δομή. Για να τη μεταφέρουμε στο σχεσιακό μοντέλο, βασιστήκαμε σε τρεις βασικές μετατροπές:</p>
+<ul>
+  <li><b>Ανεξάρτητοι πίνακες για τα επαναλαμβανόμενα στοιχεία.</b> Τα <code>Category+</code>, <code>TicketType+</code>, 
+    <code>Booking*</code> και <code>Photo*</code> διασπάστηκαν σε ξεχωριστούς πίνακες που συνδέονται με την εκδήλωση μέσω 
+    ξένων κλειδιών. Μόνη εξαίρεση αποτελούν οι κατηγορίες, στις οποίες, επειδή η σχέση μεταξύ εκδηλώσεων και κατηγοριών 
+    είναι πολλά-προς-πολλά, φτιάξαμε έναν ενδιάμεσο πίνακα, τον <code>event_categories</code>.</li>
+  <li><b>Απευθείας αντιστοίχιση attributes σε στήλες.</b> Ιδιότητες όπως τα <code>EventID</code>, <code>TicketTypeID</code>, <code>BookingID</code>, <code>UserID</code>, καθώς και οι συντεταγμένες του <code>GeoLocation</code>, ορίστηκαν ως απλές στήλες στους αντίστοιχους πίνακες.</li>
+  <li><b>Σύνδεση κενών στοιχείων μέσω ξένων κλειδιών.</b> Τα στοιχεία <code>&lt;Attendee UserID&gt;</code> και 
+    <code>&lt;Organizer UserID&gt;</code> μετατράπηκαν σε ξένα κλειδιά που δείχνουν στον πίνακα των χρηστών.</li>
+</ul>
+
+<h2>3.2 Πίνακες και σχέσεις</h2>
+<p>Η βάση αποτελείται από δεκατέσσερις πίνακες:</p>
+<table>
+<tr><th style="width:22%">Πίνακας</th><th style="width:30%">Περιεχόμενο</th><th>Βασικές σχέσεις</th></tr>
+<tr><td><code>users</code></td><td>Χρήστες με όλα τα στοιχεία εγγραφής, ρόλο και κατάσταση έγκρισης του registration</td>
+<td>1:N προς εκδηλώσεις, κρατήσεις και μηνύματα</td></tr>
+<tr><td><code>events</code></td><td>Εκδηλώσεις κατά το DTD πρότυπο</td>
+<td>N:1 προς διοργανωτή, N:M προς κατηγορίες</td></tr>
+<tr><td><code>categories</code></td><td>Κατάλογος κατηγοριών</td><td>N:M προς εκδηλώσεις</td></tr>
+<tr><td><code>event_categories</code></td><td>Πίνακας σύνδεσης κατηγοριών και events</td><td>&mdash;</td></tr>
+<tr><td><code>ticket_types</code></td><td>Τύποι εισιτηρίων ανά εκδήλωση</td><td>N:1 προς εκδήλωση</td></tr>
+<tr><td><code>bookings</code></td><td>Κρατήσεις με στιγμιότυπο της τιμής τους</td>
+<td>N:1 προς εκδήλωση, συμμετέχοντα και τύπο εισιτηρίου</td></tr>
+<tr><td><code>event_photos</code></td><td>Φωτογραφίες μιας εκδήλωσης</td><td>N:1 προς εκδήλωση</td></tr>
+<tr><td><code>event_views</code></td><td>Επισκέψεις ενός χρήστη σε μια εκδήλωση (το χρησιμοποιούμε στον αλγόριθμο συστάσεων)</td>
+<td>N:1 προς χρήστη και εκδήλωση</td></tr>
+<tr><td><code>messages</code></td><td>Μηνύματα με χρήση νημάτων και διαγραφή ανά πλευρά</td>
+<td>N:1 προς αποστολέα, παραλήπτη και εκδήλωση</td></tr>
+<tr><td><code>interactions</code></td><td>Ενοποιημένος πίνακας αξιολογήσεων ενός χρήστη για μια εκδήλωση για το μοντέλο</td>
+<td>N:1 προς χρήστη και εκδήλωση</td></tr>
+<tr><td><code>recommendation_models</code></td><td>Μία εγγραφή ανά εκπαίδευση μοντέλου</td>
+<td>1:N προς τους παράγοντες εκπαίδευσης</td></tr>
+<tr><td><code>user_factors</code></td><td>Διανύσματα χρηστών</td><td>N:1 προς μοντέλο</td></tr>
+<tr><td><code>event_factors</code></td><td>Διανύσματα εκδηλώσεων</td><td>N:1 προς μοντέλο</td></tr>
+<tr><td><code>refresh_tokens</code></td><td>Hashed refresh tokens</td><td>N:1 προς χρήστη</td></tr>
+</table>
+
+<h2>3.3 Κλειδιά και αναγνωριστικά</h2>
+<p>Κάθε πίνακας χρησιμοποιεί <b>UUID</b> ως πρωτεύον κλειδί. Προτιμήσαμε αυτή τη στρατηγική έναντι
+αυτοαυξανόμενων ακεραίων διότι τα UUID δεν είναι απαριθμήσιμα από τρίτους και δεν αποκαλύπτουν το
+πλήθος των εγγραφών.</p>
+<p>Παράλληλα, το DTD απαιτεί αναγνώσιμα από άνθρωπο αναγνωριστικά της μορφής
+<code>EV1024</code>, <code>T1</code>, <code>B501</code>. Διατηρούνται επομένως 2 είδη
+αναγνωριστικών: το UUID για εσωτερική χρήση και μια ξεχωριστή στήλη <code>code</code> για την
+εξαγωγή. Τα <code>code</code> των εκδηλώσεων και των κρατήσεων παράγονται από ακολουθίες
+της PostgreSQL, οι οποίες είναι ασφαλείς σε περίπτωση race condition. Τα αναγνωριστικά των τύπων
+εισιτηρίων είναι μοναδικά <b>ανά εκδήλωση</b> και όχι καθολικά.</p>
+
+<h2>3.4 Σκόπιμη αποκανονικοποίηση</h2>
+<div class="note">
+<b>Σχεδιαστική απόφαση.</b> Αποφασίσαμε οι στήλες <code>ticket_types.available</code> και
+<code>events.reserved_seats</code> να είναι αποκανονικοποιημένες, δηλαδή οι τιμές τους να μην υπολογίζονται
+απλά αθροίζοντας τον πίνακα <code>bookings</code>.
+</div>
+<p>Επιλέξαμε αυτή τη μέθοδο για λόγους ορθότητας σε περίπτωση που πολύ χρήστες πραγματοποιήσουν ταυτόχρονα την ίδια 
+ενέργεια, καθώς, θεωρώντας 2 ταυτόχρονες κρατήσεις για την τελευταία θέση, Αν η διαθεσιμότητα υπολογιζόταν μέσω
+<code>SUM(bookings)</code>, και οι 2 συναλλαγές θα διάβαζαν την ίδια τιμή με αποτέλεσμα να καταχωρούσαμε και τις
+2 κρατήσεις. <p>Για να το αποφύγουμε αυτό, χρησιμοποιήσαμε μετρητές για τους οποίους, αρκεί ένα 
+<code>SELECT ... FOR UPDATE</code> σε <b>μία</b> γραμμή για να καταναλωθεί ακριβώς ο πόρος που διεκδικείται.
+
+<h2>3.5 Περιορισμοί ακεραιότητας και triggers</h2>
+<p>Ένα μεγάλο μέρος των κανόνων της εκφώνησης επιβάλλεται από τον ίδιο τον σχεδιασμό της βάσης.</p>
+<h3>Περιορισμοί CHECK</h3>
+<ul>
+  <li><code>chk_events_dates</code>: Η λήξη ενός event να έπεται της έναρξης.</li>
+  <li><code>chk_events_reserved_seats</code>: <code>0 &le; reserved_seats &le; capacity</code>.</li>
+  <li><code>chk_ticket_types_available</code>: <code>0 &le; available &le; quantity</code>.</li>
+  <li><code>chk_ticket_types_price</code>, <code>chk_bookings_costs</code>: Τα ποσά των εισιτηρίων να μην είναι αρνητικά.</li>
+  <li><code>chk_users_email</code>, <code>chk_users_tax_id</code>: Έλεγχος στο ΑΦΜ και το email των χρηστών.</li>
+  <li><code>chk_messages_not_self</code>: Απαγόρευση αυτο-αποστολής μηνύματος για έναν χρήστη.</li>
+  <li>Έλεγχοι εύρους για τις γεωγραφικές συντεταγμένες.</li>
+</ul>
+<h3>Triggers</h3>
+<p>Αφορούν τους κανόνες οι οποίοι απασχολούν <b>πολλές γραμμές</b> και δεν μπορούν να εκφραστούν ως CHECK.</p>
+<ul>
+  <li><code>trg_ticket_types_capacity</code>: Εξασφαλίζουμε ότι το άθροισμα των ποσοτήτων όλων των
+  τύπων εισιτηρίων δεν υπερβαίνει τη χωρητικότητα ενός event.</li>
+  <li><code>trg_events_capacity</code>: Εμποδίζουμε τη μείωση της χωρητικότητας κάτω από τις ήδη
+  δεσμευμένες θέσεις.</li>
+  <li><code>trg_bookings_ticket_event_match</code>: Ο τύπος εισιτηρίου μιας κράτησης πρέπει να
+  ανήκει στην εκδήλωση της κράτησης.</li>
+  <li><code>trg_bookings_event_bookable</code>: Απαγορεύουμε κρατήσεις σε εκδήλωση που δεν είναι
+  <code>PUBLISHED</code>, και επιπλέον υλοποιούμε σε επίπεδο βάσης την απαίτηση ότι μετά την ακύρωση ενός event δεν
+  επιτρέπονται νέες κρατήσεις.</li>
+</ul>
+
+<h2>3.6 Ευρετήρια και αναζήτηση</h2>
+<p>Η απαίτηση για αναζήτηση ελεύθερου κειμένου υλοποιήθηκε με την παραγόμενη στήλη
+<code>tsvector</code>:</p>
+<pre>search_vector tsvector GENERATED ALWAYS AS (
+  setweight(to_tsvector('simple', coalesce(title, '')),       'A') ||
+  setweight(to_tsvector('simple', coalesce(description, '')), 'B') ||
+  setweight(to_tsvector('simple', coalesce(venue, '')),       'C') ||
+  setweight(to_tsvector('simple', coalesce(city, '')),        'C')
+) STORED</pre>
+<p>Πρόσθετα ευρετήρια: σύνθετο σε <code>(status, start_date_time)</code>, μερικό ευρετήριο για
+δημοσιευμένες προσεχείς εκδηλώσεις, ευρετήριο τιμών στους τύπους εισιτηρίων για φιλτράρισμα εύρους
+τιμής, και μερικό ευρετήριο αδιάβαστων μηνυμάτων που στηρίζει την ένδειξη νέων μηνυμάτων.</p>
+
+<h2>3.7 Migrations και αρχικοποίηση</h2>
+<p>Διαχειριστήκαμε το σχήμα αποκλειστικά μέσω των migrations του TypeORM. Υπάρχουν τρία migrations: το αρχικό σχήμα,
+οι περιορισμοί και τα triggers, και οι ακολουθίες των αναγνωριστικών. Ένα script αρχικοποίησης
+(<code>seed</code>) δημιουργεί τον ενσωματωμένο διαχειριστή προκειμένου να μπορούν οι χρήστες να συνδεθούν,
+καθώς και τον κατάλογο των κατηγοριών.</p>
+</div>
+<div class="page chapter">
+<h1>4. Νωτιαίο Άκρο &mdash; REST API</h1>
+
+<h2>4.1 Οργάνωση σε modules</h2>
+<p>Το API οργανώνεται σε ανεξάρτητα modules, με το καθένα να περιέχει έναν controller, ένα service, ένα DTO και ορισμένες οντότητες:
+<code>auth</code>, <code>users</code>, <code>events</code>, <code>ticket-types</code>,
+<code>bookings</code>, <code>messages</code>, <code>export</code>,
+<code>recommendations</code>, <code>health</code>.</p>
+<p>Φροντίσαμε ώστε οι εξαρτήσεις μεταξύ modules είναι <b>μονόδρομες</b>, για να αποφύγουμε κυκλικές αναφορές.
+Τα <code>messages</code>, <code>export</code> και <code>recommendations</code> εξαρτώνται μόνο από οντότητες και 
+όχι από άλλα modules, ώστε να μην μπορούν να πυροδοτήσουν μεταβολές στον κύκλο ζωής των εκδηλώσεων.</p>
+
+<h2>4.2 Επισκόπηση των endpoints</h2>
+<table>
+<tr><th style="width:9%">Μέθοδος</th><th style="width:38%">Διαδρομή</th><th style="width:17%">Πρόσβαση</th><th>Λειτουργία</th></tr>
+<tr><td>POST</td><td>/api/auth/register</td><td>Δημόσιο</td><td>Εγγραφή (αρχικά σε κατάσταση PENDING)</td></tr>
+<tr><td>POST</td><td>/api/auth/login</td><td>Δημόσιο</td><td>Σύνδεση, έκδοση JWT token</td></tr>
+<tr><td>POST</td><td>/api/auth/refresh</td><td>Δημόσιο</td><td>Ανανέωση token</td></tr>
+<tr><td>POST</td><td>/api/auth/logout</td><td>Δημόσιο</td><td>Ανάκληση refresh token</td></tr>
+<tr><td>GET</td><td>/api/auth/username-available</td><td>Δημόσιο</td><td>Έλεγχος διαθεσιμότητας ονόματος ενός χρήστη</td></tr>
+<tr><td>GET</td><td>/api/users/me</td><td>Αυθεντικοποιημένο</td><td>Προφίλ χρήστη</td></tr>
+<tr><td>GET</td><td>/api/users</td><td>Διαχειριστής</td><td>Λίστα χρηστών με φίλτρα</td></tr>
+<tr><td>GET</td><td>/api/users/:id</td><td>Διαχειριστής</td><td>Στοιχεία χρήστη</td></tr>
+<tr><td>PATCH</td><td>/api/users/:id/approve</td><td>Διαχειριστής</td><td>Έγκριση εγγραφής χρήστη</td></tr>
+<tr><td>PATCH</td><td>/api/users/:id/reject</td><td>Διαχειριστής</td><td>Απόρριψη χρήστη με αιτιολογία</td></tr>
+<tr><td>GET</td><td>/api/categories</td><td>Δημόσιο</td><td>Κατάλογος κατηγοριών</td></tr>
+<tr><td>GET</td><td>/api/events</td><td>Δημόσιο</td><td>Πλοήγηση και αναζήτηση</td></tr>
+<tr><td>GET</td><td>/api/events/:id</td><td>Δημόσιο (με προαιρετικό token)</td><td>Αναλυτικά στοιχεία</td></tr>
+<tr><td>POST</td><td>/api/events</td><td>Αυθεντικοποιημένο</td><td>Δημιουργία event (αρχικά σε κατάσταση DRAFT)</td></tr>
+<tr><td>GET</td><td>/api/events/mine</td><td>Αυθεντικοποιημένο</td><td>Εκδηλώσεις του χρήστη</td></tr>
+<tr><td>PATCH</td><td>/api/events/:id</td><td>Διοργανωτής</td><td>Μεταβολή στοιχείων</td></tr>
+<tr><td>PATCH</td><td>/api/events/:id/publish</td><td>Διοργανωτής</td><td>Δημοσίευση ενός event</td></tr>
+<tr><td>PATCH</td><td>/api/events/:id/cancel</td><td>Διοργανωτής</td><td>Ακύρωση ενός event με αιτιολογία</td></tr>
+<tr><td>DELETE</td><td>/api/events/:id</td><td>Διοργανωτής</td><td>Διαγραφή ενός event (πριν συμβεί κάποια κράτηση)</td></tr>
+<tr><td>GET/POST</td><td>/api/events/:id/ticket-types</td><td>Διοργανωτής</td><td>Τύποι εισιτηρίων ενός event</td></tr>
+<tr><td>PATCH/DELETE</td><td>/api/events/:id/ticket-types/:ttId</td><td>Διοργανωτής</td><td>Μεταβολή / διαγραφή των τύπων εισιτηρίων</td></tr>
+<tr><td>GET/POST</td><td>/api/events/:id/photos</td><td>Δημόσιο / Διοργανωτής</td><td>Φωτογραφίες ενός event</td></tr>
+<tr><td>POST</td><td>/api/events/:id/bookings</td><td>Αυθεντικοποιημένο</td><td>Υποβολή κράτησης</td></tr>
+<tr><td>GET</td><td>/api/events/:id/bookings</td><td>Διοργανωτής</td><td>Κρατήσεις της εκδήλωσης</td></tr>
+<tr><td>GET</td><td>/api/bookings/me</td><td>Αυθεντικοποιημένο</td><td>Κρατήσεις του χρήστη</td></tr>
+<tr><td>GET/POST</td><td>/api/messages ...</td><td>Αυθεντικοποιημένο</td><td>Εισερχόμενα, απεσταλμένα, νήματα</td></tr>
+<tr><td>GET</td><td>/api/export/events.xml|json|dtd</td><td>Διαχειριστής</td><td>Εξαγωγή δεδομένων</td></tr>
+<tr><td>GET</td><td>/api/recommendations</td><td>Αυθεντικοποιημένο</td><td>Προτεινόμενες εκδηλώσεις για έναν χρήστη</td></tr>
+<tr><td>POST</td><td>/api/recommendations/train</td><td>Διαχειριστής</td><td>Εκπαίδευση του μοντέλου συστάσεων</td></tr>
+</table>
+
+<h2>4.3 Επικύρωση εισόδου</h2>
+<p>Εφαρμόσαμε καθολικό <code>ValidationPipe</code> με <code>whitelist: true</code>, ώστε πεδία τα οποία
+δεν δηλώνονται στο DTO να απορρίπτονται αντί να φτάνουν στη βάση. Κάθε DTO φέρει δηλωτικούς
+κανόνες.
+
+<h2>4.4 Συναλλαγές και ταυτοχρονισμός</h2>
+<p>Η υποβολή κράτησης εκτελείται εξ ολοκλήρου μέσα σε <b>μία
+συναλλαγή</b>, η οποία αποτελείται από τα εξής βήματα:</p>
+<ol>
+  <li>Αρχικά κλειδώνουμε την γραμμή της εκδήλωσης μέσω <code>SELECT ... FOR UPDATE</code>.</li>
+  <li>Στη συνέχεια ελέγχουμε την κατάσταση της εκδήλωσης, η οποία πρέπει να είναι <code>PUBLISHED</code>, να μην έχει ξεκινήσει,
+  και ο χρήστης να μην είναι ο διοργανωτής της.</li>
+  <li>Έπειτα κλειδώνουμε τη γραμμή του τύπου εισιτηρίου.</li>
+  <li>Πραγματοποιούνται οι έλεγχοι διαθεσιμότητας: <code>available &ge; requested</code> και
+  <code>reserved_seats + requested &le; capacity</code>.</li>
+  <li>Αν περάσουν οι έλεγχοι, μειώνουμε το <code>available</code> και αυξάνουμε το <code>reserved_seats</code>.</li>
+  <li>Καταγράφουμε την κράτηση του χρήστη με στιγμιότυπο της τιμής εισιτηρίου και του συνολικού κόστους.</li>
+  <li>Τέλος, καταγράφουμε την αλληλεπίδραση του χρήστη για την εκδήλωση, για το σύστημα συστάσεων.</li>
+</ol>
+<div class="note">
+<b>Σειρά κλειδωμάτων.</b> Τα κλειδώματα πραγματοποιούνται <b>πάντα</b> με τη σειρά εκδήλωση &rarr; τύπος
+εισιτηρίου, καθώς 2 ταυτόχρονες κρατήσεις που θα λάμβαναν τα κλειδώματα με αντίστροφη σειρά θα
+προκαλούσαν deadlock.
+</div>
+<p>Δημιουργούμε με αυτόν τον τρόπο 3 επίπεδα ασφάλειας: το pessimistic lock καταργεί τα race conditions, το service module 
+επικυρώνει, και ο trigger με τους περιορισμούς CHECK απορρίπτει άσχετα στοιχεία και τιμές.</p>
+</div>
+
+<div class="page chapter">
+<h1>5. Ασφάλεια, Αυθεντικοποίηση και Εξουσιοδότηση</h1>
+
+<h2>5.1 SSL/TLS</h2>
+<p>Σύμφωνα με την εκφώνηση, όλες οι αλληλεπιδράσεις να είναι κρυπτογραφημένες. Συνεπώς, φροντίσαμε και τα δύο άκρα 
+να εκτελούνται αποκλειστικά μέσω HTTPS, με πιστοποιητικά που παράγονται μέσω του εργαλείου <code>mkcert</code>.</p>
+
+<h2>5.2 JSON Web Tokens και refresh tokens</h2>
+<p>Η αυθεντικοποίηση ενός χρήστη βασίζεται σε 2 tokens:</p>
+<ul>
+  <li><b>Access token</b>: Πρόκειται για ένα υπογεγραμμένο JWT με payload <code>{ sub, username, role }</code>, μικρής
+  διάρκειας. Αποστέλλεται ως <code>Authorization: Bearer</code> και <b>δεν αποθηκεύεται</b> σε
+  μόνιμο χώρο του προγράμματος περιήγησης, δηλαδή παραμένει σε μεταβλητή στη μνήμη.</li>
+  <li><b>Refresh token</b>: Πρόκειται για μια τυχαία ακολουθία των 48 bytes, η οποία επιτρέπει την ανανέωση του session.
+  Στη βάση δεδομένων αποθηκεύεται <b>μόνο το SHA-256 hash</b>, ώστε σε πραγματικό περιβάλλον, η διαρροή της βάσης να μην
+  αποκαλύψει χρήσιμα tokens.</li>
+</ul>
+<p>Φροντίζουμε ώστε τα refresh tokens να εναλλάσσονται, δηλαδή κάθε χρήση να ανακαλεί το παρόν και να εκδίδει ένα νέο. Αυτό
+περιορίζει το παράθυρο εκμετάλλευσης ενός κλεμμένου token.</p>
+<div class="note">
+<b>Παρατήρηση υλοποίησης.</b> Ένα πρόβλημα που αντιμετωπίσαμε ήταν πως η
+εναλλαγή των refresh tokens σε συνδυασμό με τη διπλή εκτέλεση των effects του React σε <code>StrictMode</code> 
+προκαλούσε αποσύνδεση σε κάθε ανανέωση σελίδας. Ειδικότερα, η πρώτη κλήση ανακαλούσε το token, ενώ η δεύτερη το 
+παρουσίαζε ήδη ανακλημένο. Η λύση που επιλέξαμε ήταν η αποθήκευση του Promise σε επίπεδο module, 
+ώστε και οι 2 κλήσεις να αναμένουν το ίδιο αίτημα.
+</div>
+<p>Με βάση τα παραπάνω, η στρατηγική JWT επαναδιαβάζει τον χρήστη από τη βάση σε κάθε αίτημα. Αυτό μπορεί μεν 
+να κοστίζει ένα κόστος αναζήτησης, αλλά σημαίνει δε ότι η απόρριψη ενός λογαριασμού από τον διαχειριστή έχει
+άμεση ισχύ και όχι απλά όταν λήξει το token.</p>
+
+<h2>5.3 Κωδικοί πρόσβασης</h2>
+<p>Οι κωδικοί πρόσβασης των χρηστών αποθηκεύονται ως bcrypt hashes με 12 γύρους. Επιλέξαμε να ορίσουμε τη στήλη με
+<code>select: false</code>, ώστε να μην επιστρέφεται ποτέ κατά λάθος.</p>
+<p>Επειδή στο παρόν εξάμηνο, παρακολουθήσαμε και το μάθημα της Προστασίας και Ασφάλειας Πληροφοριακών Συστημάτων, 
+κατά τη σύνδεση, όταν το όνομα χρήστη δεν υπάρχει, εκτελείται όπως και να έχει σύγκριση bcrypt
+με ένα default hash. Χωρίς αυτό, η απάντηση πως δεν υπάρχει χρήστης θα επέστρεφε πιο γρήγορα από την απάντηση
+του λάθος κωδικού, προσφέροντας έτσι ένα side channel για την απαρίθμηση των ονομάτων των χρηστών.</p>
+<p>Αντίθετα, οι καταστάσεις <code>PENDING</code> και <code>REJECTED</code>  επιστρέφουν
+<b>συγκεκριμένα</b> μηνύματα, διότι χρειάζεται ο αιτών χρήστης να γνωρίζει την κατάσταση της
+αίτησής του, και στο σημείο εκείνο μάς έχει ήδη αποδείξει ότι κατέχει τον κωδικό.</p>
+
+<h2>5.4 Εξουσιοδότηση: ρόλοι και ιδιοκτησία</h2>
+<p>Η εξουσιοδότηση που μπορεί να έχει ένας χρήστης διακρίνεται σε 2 είδη:</p>
+<ul>
+  <li><b>Ρόλος</b> (<code>ADMIN</code> ή <code>USER</code>): Ο ρόλος του χρήστη στο σύστημα, ο οποίος 
+  ελέγχεται από τον καθολικό <code>RolesGuard</code> που έχουμε ορίσει μέσω του decorator <code>@Roles()</code>.</li>
+  <li><b>Ιδιοκτησία πόρου</b>: Το γεγονός πως ένας χρήστης είναι ο διοργανωτής μιας εκδήλωσης δεν είναι
+  ιδιότητα του λογαριασμού του αλλά της συγκεκριμένης εκδήλωσης, με αποτέλεσμα να το ελέγχουμε μέσα στα services μέσω
+  της συνάρτησης (<code>loadOwned</code>).</li>
+</ul>
+<div class="note">
+<b>Παραδοχή.</b> Επιλέξαμε οι ρόλοι &laquo;Διοργανωτής&raquo; και &laquo;Συμμετέχων&raquo; της εκφώνησης
+να μην αποθηκεύονται ως τιμές του ρόλου, καθώς ο ίδιος χρήστης είναι τόσο διοργανωτής των εκδηλώσεων που
+δημιούργησε όσο και συμμετέχων στις κρατήσεις που έκανε, με αποτέλεσμα η αποθήκευσή τους ως διακριτούς ρόλους
+να μας δυσκολέψει σε επίπεδο διαχείρισης και δημιουργίας κρατήσεων.
+</div>
+<p>Ο <code>JwtAuthGuard</code> δηλώνεται <b>καθολικά</b> στο σύστημα. Κάθε διαδρομή απαιτεί το token του χρήστη
+εκτός αν έχουμε ορίσει ρητά τον decorator <code>@Public()</code>. Έτσι, μια ξεχασμένη δήλωση οδηγεί σε απόρριψη και
+όχι αποδοχή, που θεωρήσαμε ότι είναι το προτιμότερο σενάριο. Οι δημόσιες διαδρομές είναι 10 και απαριθμούνται εύκολα.</p>
+
+<h2>5.5 Λοιπά μέτρα</h2>
+<ul>
+  <li><b>Rate limiting</b>: 5 εγγραφές/λεπτό, 10 συνδέσεις/λεπτό, 10 κρατήσεις/λεπτό, 3
+  εκπαιδεύσεις μοντέλου/5 λεπτά.</li>
+  <li><b>Ονόματα αρχείων</b>: Τα ανεβασμένα αρχεία (π.χ. φωτογραφίες εκδήλωσης) αποθηκεύονται με τυχαίο 
+  6αδικό όνομα που παράγει ο server, ώστε σε κανονικό περιβάλλον να αποκλείεται το path traversal και πιθανή 
+  σύγκρουση ονομάτων. Το αρχικό όνομα διατηρείται χωριστά μόνο για εμφάνιση.</li>
+  <li><b>CORS</b>: Επιτρέπεται αποκλειστικά η γνωστή προέλευση του μετωπιαίου άκρου.</li>
+  <li><b>Μεταφορά σφαλμάτων</b>: Οποιεσδήποτε παραβιάσεις σε θέμα μοναδικότητας της βάσης (κωδικός 23505)
+  μεταφράζονται σε αποκρίσεις 409 αντί να διαρρέουν ως σφάλματα 500.</li>
+</ul>
+</div>
+<div class="page chapter">
+<h1>6. Μετωπιαίο Άκρο</h1>
+
+<h2>6.1 Δρομολόγηση και κατάσταση</h2>
+<p>Η δρομολόγηση βασίζεται είναι file-based μέσω του TanStack Router, και κάθε αρχείο στον κατάλογο
+<code>src/routes</code> αντιστοιχεί σε ένα route. Οι προστατευμένες διαδρομές δηλώνουν ότι χρειάζονται έλεγχο στο 
+<code>beforeLoad</code>.</p>
+<div class="note">
+<b>Σχεδιαστική απόφαση.</b> Φροντίσαμε ώστε οι έλεγχοι του μετωπιαίου άκρου είναι <b>διευκόλυνση πλοήγησης και όχι
+όριο ασφαλείας</b>. Η εξουσιοδότηση επιβάλλεται από το API σε κάθε αίτημα· ο έλεγχος στον
+περιηγητή απλώς αποφεύγει την εμφάνιση σελίδας που θα αποτύγχανε.
+</div>
+
+<h2>6.2 Επίπεδο επικοινωνίας με το API</h2>
+<p>Όλες οι κλήσεις προς το backend περνούν μέσα από μία συνάρτηση <code>request()</code> ορισμένη στο 
+αρχείο <code>api/http.ts</code>, η οποία συγκεντρώνει: τη βασική διεύθυνση, το επισυναπτόμενο token, 
+τη μετατροπή σφαλμάτων σε <code>ApiError</code> με κανονικοποιημένα μηνύματα, και κυριότερα τη
+διαδικασία 401 &rarr; ανανέωση &rarr; επανάληψη.</p>
+<div class="note">
+<b>Μονή ανανέωση.</b> Αν 3 ερωτήματα λάβουν ταυτόχρονα απάντηση 401, δε στέλνουμε 3
+αιτήματα ανανέωσης, καθώς επειδή τα refresh tokens εναλλάσσονται, το πρώτο θα ακύρωνε το token που
+χρησιμοποιούν τα άλλα δύο και ο χρήστης θα αποσυνδεόταν. Όλοι οι καλούντες αναμένουν την ίδια
+εκκρεμή υπόσχεση.
+</div>
+
+<h2>6.3 Δομή σε components</h2>
+<p>Αποσυνθέτουμε τη διεπαφή σε επαναχρησιμοποιήσιμα δομικά στοιχεία, όπως:</p>
+<ul>
+  <li><b>Βασικά</b>: <code>Button</code>, <code>Input</code>/<code>Textarea</code>/<code>Select</code>,
+  <code>Card</code>, <code>Alert</code>, <code>Badge</code>, <code>Modal</code>,
+  <code>ConfirmDialog</code>, <code>Pagination</code>, <code>Spinner</code>/<code>Skeleton</code>.</li>
+  <li><b>Εκδηλώσεων</b>: <code>EventCard</code>, <code>EventCarousel</code>,
+  <code>SearchFilters</code>, <code>FilterPills</code>, <code>EventForm</code>,
+  <code>TicketTypeEditor</code>, <code>CapacityMeter</code>, <code>PhotoManager</code>,
+  <code>PhotoGallery</code>, <code>BookingPanel</code>, <code>EventMap</code>,
+  <code>OrganizerBookings</code>, <code>RecommendedEvents</code>.</li>
+  <li><b>Μηνυμάτων</b>: <code>MessageList</code>, <code>MessageThread</code>,
+  <code>ComposeDialog</code>.</li>
+</ul>
+</div>
+
+<div class="page chapter">
+<h1>7. Αντιστοίχιση Απαιτήσεων Εκφώνησης</h1>
+<p>Ο ακόλουθος πίνακας αντιστοιχίζει κάθε απαίτηση στο σημείο υλοποίησής της.</p>
+<table>
+<tr><th style="width:5%">§</th><th style="width:37%">Απαίτηση</th><th>Υλοποίηση</th></tr>
+<tr><td><b>1</b></td><td>Σελίδα καλωσορίσματος με εγγραφή και σύνδεση· κρυπτογράφηση SSL/TLS</td>
+<td>Διαδρομή <code>/</code>: φόρμα σύνδεσης εντός &laquo;αποκόμματος εισιτηρίου&raquo; και κουμπί
+εγγραφής. Και τα δύο άκρα εκτελούνται αποκλειστικά σε HTTPS.</td></tr>
+<tr><td><b>2</b></td><td>Σελίδα εγγραφής με πλήρη στοιχεία, έλεγχος μοναδικότητας ονόματος, σελίδα
+αναμονής έγκρισης</td>
+<td>Διαδρομή <code>/register</code>: όλα τα πεδία (όνομα χρήστη, κωδικός και επιβεβαίωση, όνομα,
+επώνυμο, email, τηλέφωνο, διεύθυνση, πόλη, ΤΚ, χώρα, συντεταγμένες, ΑΦΜ). Ζωντανός έλεγχος
+διαθεσιμότητας ονόματος με καθυστέρηση 350&nbsp;ms. Μετά την υποβολή:
+<code>/registration-received</code>.</td></tr>
+<tr><td><b>3</b></td><td>Ενσωματωμένος διαχειριστής από την εγκατάσταση</td>
+<td>Script <code>seed</code>, δημιουργεί λογαριασμό με ρόλο <code>ADMIN</code> και κατάσταση
+<code>APPROVED</code>.</td></tr>
+<tr><td><b>4</b></td><td>Σελίδα διαχείρισης χρηστών: πλοήγηση, στοιχεία, έγκριση/απόρριψη</td>
+<td><code>/admin</code>: λίστα με καρτέλες κατάστασης, αναζήτηση και σελιδοποίηση·
+<code>/admin/:id</code>: πλήρη στοιχεία και ιστορικό. Η απόρριψη απαιτεί αιτιολογία.</td></tr>
+<tr><td><b>5</b></td><td>Μετά τη σύνδεση, πλοήγηση στην αρχική σελίδα</td>
+<td>Η <code>/</code> εμφανίζει πίνακα ελέγχου για τους συνδεδεμένους χρήστες.</td></tr>
+<tr><td><b>6</b></td><td>Πρόσβαση σε διαχείριση εκδηλώσεων ή αναζήτηση</td>
+<td>Κάρτες μετάβασης στην αρχική και μόνιμη γραμμή πλοήγησης.</td></tr>
+<tr><td><b>7α</b></td><td>Δημιουργία εκδήλωσης κατά το DTD· άθροισμα εισιτηρίων &le; χωρητικότητα·
+προαιρετικές φωτογραφίες</td>
+<td><code>/my-events/new</code>: πλήρης φόρμα με πολλαπλές κατηγορίες, προαιρετικές συντεταγμένες
+και δυναμικούς τύπους εισιτηρίων. Ο <code>CapacityMeter</code> εμφανίζει ζωντανά το άθροισμα και
+απενεργοποιεί την υποβολή σε υπέρβαση.</td></tr>
+<tr><td><b>7β</b></td><td>Πλοήγηση στις ενεργές εκδηλώσεις και επισκόπηση κρατήσεων</td>
+<td><code>/my-events</code> με καρτέλες κατάστασης· καρτέλα &laquo;Bookings&raquo; με πίνακα
+κρατήσεων, στοιχεία συμμετεχόντων και συγκεντρωτικά.</td></tr>
+<tr><td><b>7γ</b></td><td>Μεταβολή, ακύρωση, διαγραφή με τους κανόνες της εκφώνησης</td>
+<td>Διαγραφή διαθέσιμη μόνο όταν <code>bookingCount = 0</code>. Ακύρωση μόνο για δημοσιευμένη
+εκδήλωση, με υποχρεωτική αιτιολογία· οι κρατήσεις διατηρούνται και σημαίνονται ως ακυρωμένες.</td></tr>
+<tr><td><b>7δ</b></td><td>Μηχανισμός χωρητικότητας και διαθεσιμότητας</td>
+<td>Τηρούνται χωρητικότητα, διαθέσιμα ανά τύπο και σύνολο δεσμευμένων. Επιβάλλονται από trigger και
+περιορισμούς CHECK. Η ποσότητα τύπου δεν μειώνεται κάτω από τα ήδη κρατημένα.</td></tr>
+<tr><td><b>8</b></td><td>Πλοήγηση ανά κατηγορία και αναζήτηση με έξι κριτήρια, σε σελιδοποιημένους
+πίνακες</td>
+<td><code>/events</code>: κατηγορία (πολλαπλή επιλογή), ελεύθερο κείμενο σε τίτλο/περιγραφή/χώρο,
+χρονικό διάστημα, εύρος τιμής, τοποθεσία. Όλα τα φίλτρα στη διεύθυνση URL. Σελιδοποίηση με ένδειξη
+πλήθους.</td></tr>
+<tr><td><b>9</b></td><td>Αναλυτικά στοιχεία, χάρτης OpenStreetMap, κράτηση με επιβεβαίωση</td>
+<td><code>/events/:id</code>: συλλογή φωτογραφιών, πλήρη στοιχεία, χάρτης Leaflet/OSM. Ο πίνακας
+κράτησης ελέγχει διαθεσιμότητα ανά τύπο και εμφανίζει υποχρεωτικό διάλογο επιβεβαίωσης.</td></tr>
+<tr><td><b>10</b></td><td>Μηνύματα με εισερχόμενα/απεσταλμένα, ένδειξη νέων, διαγραφή, ενημέρωση επί
+ακυρώσεως</td>
+<td><code>/messages</code>: δύο φάκελοι, νήματα, σύνθεση με επιλογή παραλήπτη από τις σχέσεις
+κράτησης. Ένδειξη νέων μηνυμάτων στη γραμμή πλοήγησης σε κάθε σελίδα. Διαγραφή ανά πλευρά. Η
+ακύρωση εκδήλωσης αποστέλλει αυτόματα ενημερωτικό μήνυμα σε όλους τους κατόχους κράτησης.</td></tr>
+<tr><td><b>11</b></td><td>Επισκέπτες: πλοήγηση και αναζήτηση χωρίς κράτηση</td>
+<td>Οι διαδρομές αναζήτησης και λεπτομερειών είναι δημόσιες· ο πίνακας κράτησης εμφανίζει πρόσκληση
+σύνδεσης. Το API απορρίπτει ανεξαρτήτως διεπαφής.</td></tr>
+<tr><td><b>12</b></td><td>Εξαγωγή σε XML κατά το DTD και σε JSON</td>
+<td><code>/admin/exports</code>: λήψη <code>events.xml</code>, <code>events.json</code> και του
+ίδιου του <code>events.dtd</code>.</td></tr>
+<tr><td><b>13</b></td><td>Συστάσεις με Biased Matrix Factorization εκ του μηδενός</td>
+<td>Ράφι προτεινόμενων εκδηλώσεων στην αρχική σελίδα του συνδεδεμένου χρήστη. Βλ. Κεφάλαιο 8.</td></tr>
+</table>
+</div>
+<div class="page chapter">
+<h1>8. Αλγόριθμος Συστάσεων &mdash; Biased Matrix Factorization</h1>
+<p>Ο αλγόριθμος υλοποιήθηκε εξ ολοκλήρου εκ του μηδενός, όπως ορίζει η εκφώνηση. Το
+αρχείο <code>apps/api/src/recommendations/biased-mf.ts</code> περιέχει μόνο αριθμητικούς υπολογισμούς, ώστε να μπορεί
+να ελεγχθεί και να εξηγηθεί ανεξάρτητα από την εφαρμογή γύρω του.</p>
+
+<h2>8.1 Το μοντέλο</h2>
+<p>Στη βασική παραγοντοποίηση πινάκων (<code>R &asymp; P&middot;Q&#7488;</code>), προσπαθούμε να εξηγήσουμε 
+κάθε βαθμολογία αποκλειστικά από τη συγγένεια χρήστη και εκδήλωσης. Αυτό όμως μπερδεύει τα πράγματα, καθώς αν ένας χρήστης 
+βάζει εύκολα 5άρια σε όλες τις εκδηλώσεις, ή αν μια εκδήλωση είναι δημοφιλής στην πλειονότητα των χρηστών, το απλό 
+μοντέλο προσπαθεί λανθασμένα να το ερμηνεύσει ως προσωπική προτίμηση. Μέσω της <b>μεροληπτικής</b> παραγοντοποίησης
+λύνουμε αυτό το πρόβλημα χωρίζοντας την πρόβλεψη σε δύο μέρη: την "τάση" (δηλαδή πόσο αυστηρός είναι ο χρήστης ή πόσο δημοφιλές το event) και την πραγματική προσωπική προτίμηση:</p>
+<pre>r&#770;(u,i) = μ + b&#7524; + b&#7522; + p&#7524; &middot; q&#7522;</pre>
+<table>
+<tr><th style="width:12%">Σύμβολο</th><th>Σημασία</th></tr>
+<tr><td><code>μ</code></td><td>Ο μέσος όρος όλων των αξιολογήσεων στη βάση (η αρχική βάση αναφοράς)</td></tr>
+<tr><td><code>b&#7524;</code></td><td>Bias χρήστη: πόσο πιο αυστηρός ή επιεικής είναι ο χρήστης από το μέσο όρο</td></tr>
+<tr><td><code>b&#7522;</code></td><td>Bias εκδήλωσης: πόσο καλύτερη ή χειρότερη είναι η εκδήλωση σε σχέση με το μέσο όρο</td></tr>
+<tr><td><code>p&#7524;</code></td><td>Διάνυσμα προτιμήσεων χρήστη (διαστάσεων <code>k</code>), δηλαδή τι είδη events του αρέσουν</td></tr>
+<tr><td><code>q&#7522;</code></td><td>Διάνυσμα χαρακτηριστικών εκδήλωσης (διαστάσεων <code>k</code>), δηλαδή τι είδους event είναι αυτό</td></tr>
+</table>
+
+<h2>8.2 Εκπαίδευση με stochastic gradient descent</h2>
+<p>Ελαχιστοποιούμε το κανονικοποιημένο τετραγωνικό σφάλμα μόνο πάνω στις παρατηρούμενες
+εγγραφές:</p>
+<pre>min Σ (r - r&#770;)² + λ(b&#7524;² + b&#7522;² + &#8214;p&#7524;&#8214;² + &#8214;q&#7522;&#8214;²)</pre>
+<p>Για κάθε παρατηρούμενη αξιολόγηση, με σφάλμα <code>e = r - r&#770;</code>:</p>
+<pre>b&#7524; &larr; b&#7524; + γ(e - λ&middot;b&#7524;)
+b&#7522; &larr; b&#7522; + γ(e - λ&middot;b&#7522;)
+p&#7524; &larr; p&#7524; + γ(e&middot;q&#7522; - λ&middot;p&#7524;)
+q&#7522; &larr; q&#7522; + γ(e&middot;p&#7524; - λ&middot;q&#7522;)</pre>
+<p>Οι όροι <code>λ</code> συρρικνώνουν τις παραμέτρους προς το μηδέν.</p>
+<h3>Πρόσθετα στοιχεία της υλοποίησης</h3>
+<ul>
+  <li><b>Ανακάτεμα Fisher&ndash;Yates σε κάθε εποχή.</b> Σταθερή σειρά διάσχισης οδηγεί την SGD σε
+  συστηματική μεροληψία υπέρ όσων δειγμάτων βλέπει τελευταία.</li>
+  <li><b>Διαχωρισμός επικύρωσης 10%.</b> Το <code>μ</code> υπολογίζεται μόνο από το σύνολο
+  εκπαίδευσης, ώστε να μη διαρρεύσει πληροφορία από το σύνολο επικύρωσης.</li>
+  <li><b>Πρόωρος τερματισμός με διατήρηση του καλύτερου στιγμιοτύπου.</b> Πέρα από το βέλτιστο
+  σημείο, το μοντέλο ξεκινά απλώς να απομνημονεύει το σύνολο εκπαίδευσης με αποτέλεσμα να γενικεύει χειρότερα, οπότε
+  επιστρέφονται οι παράμετροι του καλύτερου epoch και όχι απαραίτητα του τελευταίου.</li>
+  <li><b>Περιορισμός προβλέψεων</b> στο διάστημα [1, 5] πριν τον υπολογισμό του RMSE.</li>
+</ul>
+
+<h3>Υπερπαράμετροι</h3>
+<table>
+<tr><th style="width:26%">Παράμετρος</th><th style="width:14%">Τιμή</th><th>Σχόλιο</th></tr>
+<tr><td>Πλήθος παραγόντων <code>k</code></td><td>16</td><td>Διάσταση του χώρου</td></tr>
+<tr><td>Ρυθμός μάθησης <code>γ</code></td><td>0.015</td><td>Βλ. παρατήρηση παρακάτω</td></tr>
+<tr><td>Κανονικοποίηση <code>λ</code></td><td>0.02</td><td>Ισχύς του L2 regularization</td></tr>
+<tr><td>Εποχές</td><td>200</td><td>Μέγιστος αριθμός εποχών που το μοντέλο θα προπονείται</td></tr>
+<tr><td>Υπομονή</td><td>30</td><td>Πόσα epochs πρέπει να παρέλθουν χωρίς να έχει σημειωθεί βελτίωση για να 
+τερματίσει πρόωρα το μοντέλο</td></tr>
+<tr><td>Seed</td><td>42</td><td>Για να υπάρχει αναπαραγωγιμότητα</td></tr>
+</table>
+<div class="note">
+<b>Πειραματικά αποτελέσματα.</b> Οι τιμές για το learning rate (<code>γ = 0.015</code>) και το όριο υπομονής (30 epochs)
+δεν επιλέχθηκαν αυθαίρετα. Διαπιστώσαμε πειραματικά o SGD εμφανίζει ένα επίπεδο στασιμότητας στο συγκεκριμένο 
+πρόβλημα: τα biases συγκλίνουν γρήγορα και το σφάλμα επικύρωσης σταθεροποιείται, ενώ οι λανθάνουσες μεταβλητές 
+βρίσκονται ακόμη κοντά στην αρχική τυχαία τιμή τους. Με αυτές τις τιμές, η βελτίωση έφτασε το <b>70%</b>.
+</div>
+
+<h2>8.3 Ο πίνακας αξιολογήσεων</h2>
+<p>Οι αξιολογήσεις των χρηστών για τις εκδηλώσεις συγκεντρώνονται στον πίνακα <code>interactions</code>, με το πεδίο
+<code>source</code> να διακρίνει την προέλευση του interaction:</p>
+<table>
+<tr><th style="width:18%">Πηγή</th><th style="width:12%">Βαθμός</th><th>Περιγραφή</th></tr>
+<tr><td><code>BOOKING</code></td><td>5</td><td>Ισχυρό έμμεσο σήμα καθώς ο χρήστης προτιμά την εκδήλωση. Καταγράφεται μέσα στη συναλλαγή της κράτησης</td></tr>
+<tr><td><code>VIEW</code></td><td>2</td><td>Ασθενές σήμα, που δείχνει ότι ο χρήστης ίσως να ενδιαφέρεται για την εκδήλωση. Καταγράφεται όταν συνδεδεμένος χρήστης ανοίγει σελίδα εκδήλωσης</td></tr>
+<tr><td><code>IMPORTED</code></td><td>1&ndash;5</td><td>Γραμμές από το dataset του eclass</td></tr>
+</table>
+<p>Πριν την εκπαίδευση, ο πίνακας συμπτύσσεται σε 1 αξιολόγηση ανά ζεύγος (χρήστης,
+εκδήλωση), κρατώντας τη μέγιστη τιμή. Χρήστης που είδε και κατόπιν έκανε κράτηση έχει 2
+γραμμές (με ratings 2 και 5), καθώς η κράτηση είναι το ισχυρότερο και πιο αξιόπιστο σήμα.</p>
+
+<h2>8.4 Το dataset του eclass</h2>
+<p>Το αρχείο του eclass περιέχει 5 αρχεία. Χρησιμοποιούμε τα 2:</p>
+<table>
+<tr><th style="width:26%">Αρχείο</th><th style="width:14%">Χρήση</th><th>Αιτιολόγηση</th></tr>
+<tr><td><code>event_interest.csv</code></td><td>Ναι</td>
+<td>Κύρια πηγή αξιολογήσεων: <code>user</code>, <code>event</code>, <code>interested</code>,
+<code>not_interested</code></td></tr>
+<tr><td><code>event_attendees.csv</code></td><td>Προαιρετικά</td>
+<td>Λίστες RSVP (yes/maybe/invited/no). Παραλείπεται αυτόματα όταν υπερβαίνει τα 40&nbsp;MB, καθώς
+κάθε γραμμή αναπτύσσεται σε μία αξιολόγηση ανά συμμετέχοντα</td></tr>
+<tr><td><code>users.csv</code></td><td>Όχι</td><td rowspan="3">Περιγράφουν χαρακτηριστικά των χρηστών και
+των εκδηλώσεων (δημογραφικά, συντεταγμένες, συχνότητες λέξεων, κοινωνικό γράφημα). Η παραγοντοποίηση πινάκων μαθαίνει
+αποκλειστικά από τον πίνακα αξιολογήσεων και δεν εξετάζει ποτέ χαρακτηριστικά χρηστών ή αντικειμένων</td></tr>
+<tr><td><code>events.csv</code></td><td>Όχι</td></tr>
+<tr><td><code>user_friends.csv</code></td><td>Όχι</td></tr>
+</table>
+
+<h2>8.5 Αποθήκευση του μοντέλου</h2>
+<p>Κάθε εκπαίδευση του μοντέλου δημιουργεί μια νέα έκδοσή του, αντί να αντικαθιστά την προηγούμενη. Ο πίνακας
+<code>recommendation_models</code> αποθηκεύει: αριθμό έκδοσης, κατάσταση του μοντέλου
+(<code>TRAINING</code>/<code>READY</code>/<code>FAILED</code>), το <code>μ</code>, όλες τις
+υπερπαραμέτρους, το πλήθος αλληλεπιδράσεων, τα RMSE εκπαίδευσης και επικύρωσης, τη διάρκεια και το timestamp. 
+Η εγγραφή δημιουργείται πριν την εκπαίδευση με κατάσταση
+<code>TRAINING</code>, ώστε να μπορούμε να την εντοπίσουμε αν υπάρξει θέμα και γίνει <code>FAILED</code>.</p>
+<p>Οι παράγοντες αποθηκεύονται στους πίνακες <code>user_factors</code> και
+<code>event_factors</code> ως πίνακες <code>double precision[]</code>, μαζί με το αντίστοιχο bias.</p>
+
+<h2>8.6 Παραγωγή συστάσεων</h2>
+<p>Το recommendation service εφαρμόζει 3 επίπεδα, κατά σειρά προτίμησης:</p>
+<ol>
+  <li><b><code>MODEL</code>:</b> Στο επίπεδο αυτό ξέρουμε πως υπάρχουν αποθηκευμένοι παράγοντες για τον χρήστη: η πρόβλεψη
+  υπολογίζεται με τον τύπο του 8.1 και εμφανίζεται ως αριθμός.</li>
+  <li><b><code>CONTENT</code>:</b> Στο επίπεδο αυτό, ο χρήστης έχει επισκεφθεί εκδηλώσεις αλλά δεν υπήρχε κατά την
+  τελευταία εκπαίδευση, συνεπώς η κατάταξη πραγματοποιείται με βάση την επικάλυψη των κατηγοριών με όσα έχει δει, 
+  σταθμισμένη κατά το πλήθος των επισκέψεων, σύμφωνα με την απαίτηση της εκφώνησης.</li>
+  <li><b><code>POPULAR</code>:</b> Στο επίπεδο αυτό, ο χρήστης δεν έχει καθόλου ιστορικό, συνεπώς πραγματοποιείται 
+  κατάταξη με βάση το πλήθος των κρατήσεων.</li>
+</ol>
+<p>Φιλτράρουμε πρώτα τις υποψήφιες εκδηλώσεις ώστε να φορντίσουκε να είναι δημοσιευμένες, μελλοντικές, να έχουν
+διαθέσιμες θέσεις, να μην τις διοργανώνει ο ίδιος ο χρήστης και να μην τις έχει ήδη κρατήσει.</p>
+<div class="note">
+<b>Εκδηλώσεις χωρίς παράγοντες.</b> Εκδήλωση χωρίς αποθηκευμένους παράγοντες, δηλαδή να δημιουργήθηκε μετά την
+τελευταία εκπαίδευση δεν παραλείπεται, καθώς το μοντέλο έχει σαφώς ορισμένη πρόβλεψη για ένα άγνωστο
+αντικείμενο: <code>b&#7522; = 0</code> και <code>q&#7522; = 0</code>, δηλαδή
+<code>r&#770; = μ + b&#7524;</code>.</div>
+
+<h2>8.7 Πειραματικά αποτελέσματα</h2>
+<h3>Επαλήθευση σε συνθετικά δεδομένα</h3>
+<p>Πριν τη σύνδεση με την εφαρμογή, ο αλγόριθμος δοκιμάστηκε σε πίνακα 120&times;60 που
+παρήχθη από το μοντέλο 3 παραγόντων, με πυκνότητα 25%:</p>
+<table>
+<tr><th style="width:42%">Μέτρηση</th><th>Τιμή</th></tr>
+<tr><td>Παρατηρούμενες αξιολογήσεις</td><td>1.845</td></tr>
+<tr><td>RMSE βάσης (πρόβλεψη του μέσου όρου)</td><td>0,5441</td></tr>
+<tr><td>RMSE εκπαίδευσης</td><td>0,0715</td></tr>
+<tr><td>RMSE επικύρωσης</td><td>0,1650</td></tr>
+<tr><td>Βελτίωση έναντι της βάσης</td><td><b>69,7%</b></td></tr>
+<tr><td>Αναπαραγωγιμότητα (ίδιο seed)</td><td>Ναι, πανομοιότυπα αποτελέσματα</td></tr>
+</table>
+<p>παρατηρούμε πως το RMSE εκπαίδευσης 0,0715 βρίσκεται κοντά στο επίπεδο θορύβου των συνθετικών δεδομένων
+(&asymp;0,087), δηλαδή το μοντέλο ανέκτησε ουσιαστικά την υποκείμενη δομή.</p>
+
+<h3>Εκπαίδευση στο πραγματικό dataset</h3>
+<table>
+<tr><th style="width:42%">Μέτρηση</th><th>Τιμή</th></tr>
+<tr><td>Εισαχθείσες αλληλεπιδράσεις</td><td>13.983 (από 14.135 γραμμές, 152 διπλότυπα)</td></tr>
+<tr><td>Διαστάσεις πίνακα</td><td>1.970 χρήστες &times; 8.119 εκδηλώσεις</td></tr>
+<tr><td>Πυκνότητα</td><td>0,0874%</td></tr>
+<tr><td>Κατανομή βαθμών</td><td>1: 463 &nbsp;|&nbsp; 3: 9.710 &nbsp;|&nbsp; 5: 3.810</td></tr>
+<tr><td>RMSE βάσης</td><td>0,9967</td></tr>
+<tr><td>RMSE επικύρωσης</td><td>0,9322</td></tr>
+<tr><td>Βελτίωση</td><td>6,47%</td></tr>
+<tr><td>Διάρκεια εκπαίδευσης</td><td>455&nbsp;ms</td></tr>
+</table>
+<h3>Σάρωση υπερπαραμέτρων</h3>
+<table>
+<tr><th style="width:18%">Παράγοντες k</th><th style="width:18%">λ</th>
+<th style="width:22%">RMSE επικύρωσης</th><th>Βελτίωση</th></tr>
+<tr><td>4</td><td>0,10</td><td>0,9329</td><td>6,40%</td></tr>
+<tr><td>8</td><td>0,05</td><td>0,9332</td><td>6,37%</td></tr>
+<tr><td>16</td><td>0,02</td><td>0,9322</td><td>6,47%</td></tr>
+<tr><td>32</td><td>0,02</td><td>0,9320</td><td>6,49%</td></tr>
+</table>
+
+</div>
+<div class="page chapter">
+<h1>9. Εξαγωγή Δεδομένων σε XML και JSON</h1>
+
+<h2>9.1 Συμμόρφωση με το DTD</h2>
+<p>Το μοντέλο του DTD είναι μια διατεταγμένη ακολουθία:</p>
+<pre>Title, Category+, EventType, Venue, Address, City, Country, GeoLocation?,
+StartDateTime, EndDateTime, Capacity, TicketTypes, Bookings, Organizer,
+Status, Description, Media?</pre>
+<p>Κάναμε την αντιστοίχιση χειροκίνητα και όχι με κάποιον γενικό XML μετατροπέα.</p>
+<h3>Λεπτομέρειες αντιστοίχισης</h3>
+<ul>
+  <li>Το <code>Bookings</code> είναι <b>υποχρεωτικό</b> ακόμη και κενό, οπότε παράγεται
+  <code>&lt;Bookings/&gt;</code> για εκδηλώσεις χωρίς κρατήσεις.</li>
+  <li>Τα <code>GeoLocation?</code> και <code>Media?</code> παραλείπονται πλήρως όταν δεν υπάρχουν
+  αντίστοιχα δεδομένα.</li>
+  <li>Τα <code>Attendee</code> και <code>Organizer</code> είναι κενά στοιχεία με χαρακτηριστικό
+  <code>UserID</code>. Ως τιμή χρησιμοποιείται το <b>όνομα χρήστη</b> και όχι το UUID.</li>
+  <li>Οι τιμές αποδίδονται με σταθερή υποδιαστολή δύο δεκαδικών (<code>18.00</code>).</li>
+  <li>Τα timestamps αποδίδονται ως <code>2025-07-12T20:30:00</code>.</li>
+  <li>Το έγγραφο φέρει τη δήλωση <code>&lt;!DOCTYPE Events SYSTEM "events.dtd"&gt;</code>.</li>
+</ul>
+
+<h2>9.2 Επαλήθευση</h2>
+<p>Επικυρώσαμε το παραγόμενο έγγραφο με <code>xmllint</code> έναντι του πρωτότυπου DTD:</p>
+<pre>xmllint --noout --dtdvalid events.dtd events.xml</pre>
+<p>Το ίδιο το <code>events.dtd</code> προσφέρεται προς λήψη από τη διεπαφή διαχειριστή, ώστε η
+επικύρωση να μπορεί να αναπαραχθεί χωρίς αναζήτηση του σχήματος.</p>
+
+<h2>9.3 Η αντίστοιχη μορφή JSON</h2>
+<p>Η μορφή JSON είναι ίδια με του XML: ίδια ονόματα σε PascalCase, ίδια ιεραρχία, ίδια
+σειρά. Τα χαρακτηριστικά γίνονται απλές ιδιότητες.</p>
+
+<h2>9.4 Περιορισμός πρόσβασης</h2>
+<p>Και τα 3 endpoints εξαγωγής που αναφέραμε είναι προσβάσιμα <b>μόνο από τον διαχειριστή</b>, καθώς η εξαγωγή
+περιέχει το πλήρες ιστορικό κρατήσεων όλων των συμμετεχόντων σε όλες τις εκδηλώσεις, συνεπώς κανένας
+διοργανωτής δεν πρέπει να μπορεί να έχει πρόσβαση σε αυτό.</p>
+</div>
+
+<div class="page chapter">
+<h1>10. Παραδοχές και Σχεδιαστικές Αποφάσεις</h1>
+<p>Στο σημείο αυτό συγκεντρώνουμε όλες τις παραδοχές που κάναμε όπου η εκφώνηση μας άφηνε το περιθώριο, μαζί με την
+αιτιολόγησή τους.</p>
+
+<h2>10.1 Ρόλοι</h2>
+<ul>
+  <li><b>Αποθηκεύονται δύο ρόλοι</b> (<code>ADMIN</code>, <code>USER</code>). Όπως αναφέραμε και πιο πριν, 
+  αποθηκεύονται οι ρόλοι του διαχειριστή και του χρήστη. Ο &laquo;Επισκέπτης&raquo; προσδιορίζεται από
+  την απουσία token, ενώ ο &laquo;Διοργανωτής&raquo; και ο &laquo;Συμμετέχων&raquo; προκύπτουν από
+  ιδιοκτησία κράτησης ή εκδήλωσης.</li>
+  <li><b>Ο διοργανωτής δεν μπορεί να κάνει κράτηση στην ίδια του την εκδήλωση.</b> Σύμφωνα με την εκφώνηση,
+  ο συμμετέχων αναζητά εκδηλώσεις που έχουν δημιουργήσει άλλοι χρήστες.</li>
+  <li><b>Ο διαχειριστής δεν εξαιρείται από τους κανόνες μηνυμάτων.</b> Ο διαχειριστής δεν μπορεί να έχει πρόσβαση
+  στα μηνύματα άλλων χρηστών με διοργανωτές, παρά μόνο με επαφές στις οποίες λειτουργεί ως Διοργανωτής ή Συμμετέχων.</li>
+</ul>
+
+<h2>10.2 Εγγραφή και έγκριση</h2>
+<ul>
+  <li>Η απόρριψη ενός χρήστη διατηρεί την εγγραφή του μαζί με την αιτιολογία απόρριψής του και τα πεδία ελέγχου, διότι η
+  αιτιολογία πρέπει εμφανίζεται στον αιτούντα στην επόμενη προσπάθεια σύνδεσης.</li>
+  <li>Η μοναδικότητα ονόματος χρήστη ελέγχεται 2 φορές: με ρητό έλεγχο (για μήνυμα ανά
+  πεδίο της εγγραφής) και με μοναδικό ευρετήριο (για την περίπτωση ταυτόχρονης εγγραφής 2 χρηστών).</li>
+  <li>Εκτός από το όνομα χρήστη, θεωρήσαμε μοναδικά και το email και το ΑΦΜ.</li>
+</ul>
+
+<h2>10.3 Εκδηλώσεις</h2>
+<ul>
+  <li>Η κατάσταση <code>COMPLETED</code> μιας εκδήλωσης δεν προκύπτει από κάποια ενέργεια χρήστη αλλά από την πάροδο του
+  χρόνου, οπότε υλοποιήθηκε ως μια ωριαία προγραμματισμένη εργασία. Κατά την
+  εκκίνηση του server, ελέγχονται και καθαρίζονται όλες οι διαδικασίες που τελείωσαν ενώ ο server ήταν ανενεργός.</li>
+  <li>Στην προεπιλεγμένη λίστα αναζήτησης των εκδηλώσεων για έναν χρήστη εμφανίζονται μόνο αυτές σε κατάσταση
+  <code>PUBLISHED</code>. Οι ακυρωμένες διατηρούνται όπως αναφέρει η εκφώνηση αλλά δε διαφημίζονται. Εντούτοις,
+  παραμένουν προσβάσιμες με απευθείας σύνδεσμο και με ρητή παράμετρο, ώστε οι κάτοχοι κρατήσεων να μπορούν να τις βρουν.</li>
+  <li>Το <code>EventType</code> υλοποιείται ως ελεύθερο κείμενο με προτάσεις
+  (<code>datalist</code>) και όχι ως κλειστή λίστα, διότι το DTD το ορίζει ως
+  <code>#PCDATA</code>.</li>
+  <li>Μια εκδήλωση πρέπει να έχει <b>τουλάχιστον 1</b> τύπο εισιτηρίου.</li>
+  <li>Ορίσαμε ανώτατο όριο 10 φωτογραφιών ανά εκδήλωση και 5&nbsp;MB ανά αρχείο.</li>
+</ul>
+
+<h2>10.4 Κρατήσεις</h2>
+<ul>
+  <li>Δεν υπάρχει δυνατότητα ακύρωσης κράτησης από τον χρήστη, διότι σύμφωνα με την εκφώνηση δεν
+  είναι δυνατή η αναίρεση μιας κράτησης μετά την οριστική υποβολή της. Μόνη πηγή ακύρωσης είναι η ακύρωση της
+  εκδήλωσης, κι αυτό γίνεται από τον διοργανωτή.</li>
+  <li>Η κράτηση αποθηκεύει ένα στιγμιότυπο τιμής μονάδας και συνολικού κόστους. Επιλέξαμε αυτή την αναπαράσταση, 
+  διότι ο διοργανωτής μπορεί να μεταβάλει τις τιμές των εισιτηρίων αργότερα, και χωρίς στιγμιότυπο, οι παλιές κρατήσεις 
+  θα άλλαζαν και αυτές αξία.</li>
+  <li>Ορίσαμε ανώτατο όριο 10 εισιτηρίων ανά μεμονωμένη κράτηση. Ωστόσο, ο ίδιος ο χρήστης μπορεί κανονικά να κάνει πολλαπλές
+  κρατήσεις.</li>
+</ul>
+
+<h2>10.5 Μηνύματα</h2>
+<ul>
+  <li>Η διαγραφή είναι <b>ανά πλευρά</b>, δηλαδή η αφαίρεση από τα εισερχόμενα ενός χρήστη δεν αφαιρεί το μήνυμα από τα
+  απεσταλμένα του άλλου. Όταν το διαγράψουν και οι δύο, τότε η γραμμή διαγράφεται πραγματικά από τη βάση.</li>
+  <li>Ο παραλήπτης δεν πληκτρολογείται αλλά επιλέγεται από τη λίστα που προκύπτει από τις σχέσεις
+  κράτησης του χρήστη που επιθυμεί να στείλει μήνυμα.</li>
+  <li>Οι ακυρωμένες κρατήσεις εξακολουθούν να επιτρέπουν επικοινωνία, καθώς ο συμμετέχων του οποίου
+  η εκδήλωση ακυρώθηκε έχει τον μεγαλύτερο λόγο να γράψει.</li>
+  <li>Το μήνυμα ακύρωσης μιας εκδήλωσης αποστέλλεται μετά την επιτύχη ολοκλήρωση της συναλλαγής της ακύρωσης.
+  Αποτυχία αποστολής καταγράφεται αλλά δεν αναιρεί την ακύρωση, καθώς αυτή είναι το ουσιώδες
+  αποτέλεσμα και ένα μη παραδοθέν μήνυμα δεν πρέπει να το αναιρέσει αυτό.</li>
+</ul>
+
+<h2>10.6 Τεχνικές παραδοχές</h2>
+<ul>
+  <li>Οι χρόνοι αποθηκεύονται ως <code>timestamptz</code>, ενώ στην εξαγωγή παράγεται το timestamp σε UTC
+  χωρίς δείκτη ζώνης, όπως στην εκφώνηση.</li>
+  <li>Τα αρχεία εικόνων αποθηκεύονται στο σύστημα αρχείων και στη βάση μόνο τα μεταδεδομένα τους, ώστε να
+  μη διογκώνονται τα αντίγραφα ασφαλείας.</li>
+  <li>Επιλέξαμε η διεπαφή να είναι στα αγγλικά, με τα δεδομένα των εκδηλώσεων και τα μηνύματα ακύρωσης 
+  ωστόσο στη γλώσσα που εισάγει ο χρήστης.</li>
+</ul>
+</div>
+<div class="page chapter">
+<h1>11. Εγκατάσταση και Εκτέλεση</h1>
+
+<h2>11.1 Προαπαιτούμενα</h2>
+<table>
+<tr><th style="width:30%">Λογισμικό</th><th style="width:18%">Έκδοση</th><th>Σκοπός</th></tr>
+<tr><td>Node.js</td><td>20 LTS ή νεότερη</td><td>Εκτέλεση και των δύο άκρων</td></tr>
+<tr><td>npm</td><td>10 ή νεότερη</td><td>Διαχείριση workspaces</td></tr>
+<tr><td>PostgreSQL</td><td>17</td><td>Βάση δεδομένων</td></tr>
+<tr><td>mkcert</td><td>&mdash;</td><td>Πιστοποιητικά SSL/TLS ανάπτυξης</td></tr>
+</table>
+
+<h2>11.2 Βήματα εγκατάστασης</h2>
+<h3>1. Εξαρτήσεις</h3>
+<pre>cd tedi
+npm install</pre>
+
+<h3>2. Πιστοποιητικά SSL/TLS</h3>
+<pre>mkcert -install
+mkdir certs &amp;&amp; cd certs
+mkcert localhost 127.0.0.1 ::1
+cd ..</pre>
+<p>Παράγονται τα <code>localhost+2.pem</code> και <code>localhost+2-key.pem</code>, τα οποία
+διαβάζονται και από τα δύο άκρα.</p>
+
+<h3>3. Βάση δεδομένων</h3>
+<pre>psql -U postgres -c "CREATE USER tedi WITH PASSWORD 'tedi' CREATEDB;"
+psql -U postgres -c "CREATE DATABASE tedi_db OWNER tedi;"</pre>
+
+<h3>4. Μεταβλητές περιβάλλοντος</h3>
+<p>Δημιουργείται το <code>apps/api/.env</code> με βάση το <code>.env.example</code>:</p>
+<pre class="light">NODE_ENV=development
+PORT=3030
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=tedi
+DB_PASSWORD=tedi
+DB_NAME=tedi_db
+JWT_SECRET=&lt;τυχαία συμβολοσειρά&gt;
+JWT_EXPIRES_IN=1d
+CORS_ORIGIN=https://localhost:5173
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=&lt;κωδικός διαχειριστή&gt;
+ADMIN_EMAIL=admin@tedi.local
+ADMIN_TAX_ID=000000000</pre>
+<p>Αντίστοιχα, το <code>apps/web/.env</code> περιέχει
+<code>VITE_API_URL=https://localhost:3030/api</code>.</p>
+
+<h3>5. Σχήμα και αρχικά δεδομένα</h3>
+<pre>npm run build:shared
+npm run migration:run -w apps/api
+npm run seed -w apps/api</pre>
+<p>Το <code>seed</code> δημιουργεί τον ενσωματωμένο διαχειριστή και τις κατηγορίες.</p>
+
+<h3>6. Εισαγωγή dataset (για τις συστάσεις)</h3>
+<pre>npm run import:dataset -w apps/api -- ./dataset</pre>
+<p>Το script ανιχνεύει μόνο του τα <code>event_interest.csv</code> και
+<code>event_attendees.csv</code> και τυπώνει την κατανομή βαθμών και την πυκνότητα του πίνακα.</p>
+<div class="note">
+<b>Σημείωση.</b> Δεν έχουμε συμπεριλάβει το dataset στο υποβαλλόμενο αρχείο, τόσο λόγω μεγέθους
+(περίπου 1,5&nbsp;GB) όσο και επειδή βρίσκεται ήδη στο eclass. Λαμβάνεται από το eclass και
+αποσυμπιέζεται στον φάκελο <code>dataset/</code>.
+</div>
+
+<h2>11.3 Εκτέλεση</h2>
+<pre>npm run dev</pre>
+<p>Η εντολή εκκινεί ταυτόχρονα 3 διεργασίες: τον watcher των κοινών πακέτων, τον
+API server και τον server ανάπτυξης του μετωπιαίου άκρου.</p>
+<table>
+<tr><th style="width:36%">Διεύθυνση</th><th>Περιεχόμενο</th></tr>
+<tr><td><code>https://localhost:5173</code></td><td>Η εφαρμογή</td></tr>
+<tr><td><code>https://localhost:3030/api</code></td><td>Το REST API</td></tr>
+<tr><td><code>https://localhost:3030/api/docs</code></td><td>Διαδραστική τεκμηρίωση (Swagger)</td></tr>
+</table>
+<div class="note">
+<b>Πρακτική σημείωση.</b> Κατά την πρώτη επίσκεψη συνιστάται να ανοιχθεί πρώτα η διεύθυνση
+<code>https://localhost:3030/api/health</code>, ώστε ο περιηγητής να αποδεχθεί το πιστοποιητικό της
+θύρας 3030. Διαφορετικά, οι κλήσεις του μετωπιαίου άκρου και οι εικόνες αποτυγχάνουν με σφάλματα που
+μοιάζουν με CORS ενώ στην πραγματικότητα αφορούν εμπιστοσύνη πιστοποιητικού.
+</div>
+
+<h2>11.4 Χρήσιμες εντολές</h2>
+<table>
+<tr><th style="width:44%">Εντολή</th><th>Ενέργεια</th></tr>
+<tr><td><code>npm run dev</code></td><td>Εκτέλεση όλων σε κατάσταση ανάπτυξης</td></tr>
+<tr><td><code>npm run build</code></td><td>Μεταγλώττιση όλων για παραγωγή</td></tr>
+<tr><td><code>npm run migration:run -w apps/api</code></td><td>Εφαρμογή migrations για τη βάση</td></tr>
+<tr><td><code>npm run migration:revert -w apps/api</code></td><td>Αναίρεση τελευταίου migration</td></tr>
+<tr><td><code>npm run seed -w apps/api</code></td><td>Αρχικοποίηση διαχειριστή και κατηγοριών</td></tr>
+<tr><td><code>npm run import:dataset -w apps/api -- ./dataset</code></td><td>Εισαγωγή dataset</td></tr>
+</table>
+</div>
+
+<div class="page chapter">
+<h1>12. Δοκιμές και Επαλήθευση</h1>
+
+<h2>12.1 Μεθοδολογία</h2>
+<p>Κάθε ενότητα του νωτιαίου άκρου επαληθεύτηκε με σενάρια απευθείας κλήσεων στο API, πριν την
+ανάπτυξη της αντίστοιχης διεπαφής. Ο έλεγχος περιλάμβανε τόσο τη <b>θετική</b> διαδρομή όσο και τις
+<b>αρνητικές</b>, δηλαδή ότι οι κανόνες της εκφώνησης όντως απορρίπτουν ό,τι πρέπει.</p>
+
+<h2>12.2 Ενδεικτικά σενάρια και αποτελέσματα</h2>
+<table>
+<tr><th style="width:44%">Σενάριο</th><th>Αναμενόμενο / Παρατηρηθέν</th></tr>
+<tr><td>Σύνδεση με εκκρεμή λογαριασμό</td><td>403 με μήνυμα αναμονής έγκρισης</td></tr>
+<tr><td>Σύνδεση με απορριφθέντα λογαριασμό</td><td>403 με την αιτιολογία του διαχειριστή</td></tr>
+<tr><td>Πρόσβαση μη διαχειριστή σε <code>/users</code></td><td>403</td></tr>
+<tr><td>Τύποι εισιτηρίων 250+100 σε χωρητικότητα 350, προσθήκη 10 ακόμη</td>
+<td>409: υπέρβαση χωρητικότητας (από trigger και υπηρεσία)</td></tr>
+<tr><td>Κράτηση σε εκδήλωση <code>DRAFT</code></td><td>409: δεν δέχεται κρατήσεις</td></tr>
+<tr><td>Κράτηση του διοργανωτή στη δική του εκδήλωση</td><td>403</td></tr>
+<tr><td>Κράτηση με <code>confirmed: false</code></td><td>400: απαιτείται ρητή επιβεβαίωση</td></tr>
+<tr><td>Μείωση ποσότητας τύπου κάτω από τα κρατημένα</td><td>409 με αναφορά του πλήθους</td></tr>
+<tr><td>Διαγραφή εκδήλωσης με κρατήσεις</td><td>409: πρέπει να ακυρωθεί αντ&rsquo; αυτού</td></tr>
+<tr><td>Ακύρωση εκδήλωσης</td>
+<td>Κατάσταση <code>CANCELLED</code>, κρατήσεις διατηρούνται σημασμένες, θέσεις αποδεσμεύονται,
+αποστέλλεται ενημερωτικό μήνυμα</td></tr>
+<tr><td>Νέα κράτηση σε ακυρωμένη εκδήλωση</td><td>409</td></tr>
+<tr><td>Μήνυμα χωρίς σχέση κράτησης</td><td>403: επιτρέπεται μόνο μετά από κράτηση</td></tr>
+<tr><td>Διαγραφή μηνύματος από τη μία πλευρά</td><td>Εξαφανίζεται μόνο από τον φάκελο εκείνου</td></tr>
+<tr><td>Εξαγωγή XML και επικύρωση με <code>xmllint</code></td><td>Έγκυρο έναντι του DTD</td></tr>
+<tr><td>Αρνητικοί έλεγχοι επικύρωσης (λάθος σειρά, απουσία <code>Bookings</code>)</td>
+<td>Απορρίπτονται, άρα η επικύρωση δεν είναι κενή</td></tr>
+<tr><td>Πρόσβαση μη διαχειριστή στην εξαγωγή</td><td>403</td></tr>
+<tr><td>Εκπαίδευση μοντέλου</td><td>Δημιουργείται νέα έκδοση με μετρικές RMSE</td></tr>
+<tr><td>Συστάσεις για νέο χρήστη χωρίς ιστορικό</td><td><code>POPULAR</code></td></tr>
+<tr><td>Συστάσεις μετά από μία επίσκεψη, χωρίς κράτηση</td>
+<td><code>CONTENT</code> με αιτιολογία βάσει κατηγοριών &mdash; η περίπτωση που ορίζει το σημείο 13</td></tr>
+<tr><td>Συστάσεις χρήστη με αποθηκευμένους παράγοντες</td>
+<td><code>MODEL</code> με αριθμητική πρόβλεψη</td></tr>
+</table>
+
+<h2>12.3 Επαλήθευση ακεραιότητας στη βάση</h2>
+<p>Πέρα από το API, επαληθεύτηκε ότι οι περιορισμοί ισχύουν και σε απευθείας πρόσβαση με
+<code>psql</code>. Ενδεικτικά, η προσπάθεια εισαγωγής τύπου εισιτηρίου με ποσότητα μεγαλύτερη της
+χωρητικότητας απορρίπτεται από την ίδια τη βάση:</p>
+<pre>ERROR: Ticket allocation (150) exceeds event capacity (100)</pre>
+<p>Το γεγονός ότι το σφάλμα προέρχεται από την PostgreSQL και όχι από τον κώδικα της εφαρμογής
+αποδεικνύει ότι ο κανόνας είναι απαραβίαστος.</p>
+</div>
+
+<div class="page chapter">
+<h1>13. Επίλογος</h1>
+
+<h2>13.1 Σύνοψη</h2>
+<p>Όπως αναφέραμε και στον πρόλογο, ο σκοπός της εργασίας ήταν η ανάπτυξη μιας πλήρους εφαρμογής διαχείρισης 
+εκδηλώσεων και ηλεκτρονικών κρατήσεων, σύμφωνα με τις απαιτήσεις της εκφώνησης. Το νωτιαίο άκρο εκθέτει 
+REST API με αυθεντικοποίηση JWT και εξουσιοδότηση ανά ρόλο, απεικονίζει το σχεσιακό μοντέλο σε αντικειμενοστρεφές 
+μέσω TypeORM, και επιβάλλει τους κανόνες χωρητικότητας τόσο σε επίπεδο εφαρμογής όσο και σε επίπεδο βάσης. Το
+μετωπιαίο άκρο είναι εφαρμογή React που καταναλώνει αποκλειστικά αυτό το API. Ο αλγόριθμος
+συστάσεων υλοποιήθηκε εκ του μηδενός και τεκμηριώθηκε πειραματικά.</p>
+
+<h2>13.2 Δυσκολίες και αντιμετώπιση</h2>
+
+<h3>Ταυτοχρονισμός στις κρατήσεις</h3>
+<p>Η μεγαλύτερη δυσκολία που είχαμε ήταν η εγγύηση ότι δεν θα πωληθούν περισσότερες θέσεις από τις
+διαθέσιμες. Η αρχική μας προσέγγιση με συναθροιστικά ερωτήματα αποδείχθηκε λανθασμένη, καθώς
+δεν προστατεύει από race conditions. Η λύση που καταλήξαμε ήταν ο συνδυασμός αποκανονικοποιημένων μετρητών με
+pessimistic locking, σταθερή σειρά κλειδωμάτων για αποφυγή deadlock, και triggers που καθιστούν
+τους μετρητές επαληθεύσιμους από την ίδια τη βάση.</p>
+
+<h3>Σειρά στοιχείων στο XML</h3>
+<p>Η πρώτη απόπειρα που κάναμε με γενικό μετατροπέα οντοτήτων παρήγαγε έγγραφο που το DTD απέρριπτε, επειδή το
+μοντέλο περιεχομένου είναι διατεταγμένη ακολουθία. Στη συνέχεια, επιλέξαμε να γράψουμε χειροκίνητα την αντιστοίχιση και
+να την επαληθεύσουμε με <code>xmllint</code>, μαζί με αρνητικούς ελέγχους.</p>
+
+<h3>Δυσκολία στην εκπαίδευση του μοντέλου</h3>
+<p>Οι αρχικές υπερπαράμετροι μάς έδιναν βελτίωση μόλις 20% έναντι της βάσης. Η διερεύνηση σε συνθετικά
+δεδομένα με γνωστή δομή αποκάλυψε ότι ο πρόωρος τερματισμός ενεργοποιούνταν μέσα σε οροπέδιο, πριν
+προλάβουν να μάθουν οι λανθάνοντες παράγοντες. Η αύξηση του ρυθμού μάθησης και της υπομονής ανέβασε
+τη βελτίωση στο 70%.</p>
+
+<h2>13.3 Συμπέρασμα</h2>
+<p>Το ουσιαστικότερο συμπέρασμα που καταλήξαμε από την ανάπτυξη αυτού του συστήματος είναι πως οι 
+εγγυήσεις ορθότητας ανήκουν όσο πιο χαμηλά γίνεται στη στοίβα. Οι κανόνες χωρητικότητας που υλοποιήθηκαν 
+ως triggers και περιορισμοί στη βάση παραμένουν απαραβίαστοι ανεξάρτητα από σφάλματα στον κώδικα της εφαρμογής 
+ή απευθείας πρόσβαση στη βάση. Η αρχιτεκτονική με τα 3 επίπεδα άμυνας &mdash; κλείδωμα, επικύρωση στο service 
+και περιορισμός στη βάση &mdash; είναι το στοιχείο της εργασίας που θεωρούμε ότι μεταφέρεται πιο άμεσα σε πραγματικά
+συστήματα.</p>
+</div>
+
+</body>
+</html>

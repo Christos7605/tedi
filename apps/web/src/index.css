@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Ink: text, headers, the hero surface --------------------------- */
+  --color-ink-950: #0a0c12;
+  --color-ink-900: #14161f;
+  --color-ink-800: #1e2130;
+  --color-ink-700: #2c3040;
+  --color-ink-600: #3f4459;
+  --color-ink-500: #565c72;
+  --color-ink-400: #767d93;
+  --color-ink-300: #9aa0b4;
+  --color-ink-200: #c3c7d4;
+  --color-ink-100: #e3e6ee;
+  --color-ink-50: #f1f3f7;
+
+  /* --- Paper: page and card surfaces ---------------------------------- */
+  --color-paper-50: #fdfdfe;
+  --color-paper-100: #f8f9fb;
+  --color-paper-200: #f1f3f7;
+
+  /* --- Brass: the accent. Theatre hardware, foil-stamped print --------- */
+  --color-brass-50: #fdf9f0;
+  --color-brass-100: #f8eed6;
+  --color-brass-200: #efdaa8;
+  --color-brass-300: #e2c176;
+  --color-brass-400: #d0a54b;
+  --color-brass-500: #b07d25;
+  --color-brass-600: #96691d;
+  --color-brass-700: #785318;
+  --color-brass-800: #5c3f13;
+
+  /* --- Signals -------------------------------------------------------- */
+  --color-verd-50: #eefaf6;
+  --color-verd-100: #d3f2e8;
+  --color-verd-600: #0e7c6b;
+  --color-verd-700: #0b6255;
+
+  --color-flag-50: #fdf2f4;
+  --color-flag-100: #fbe0e5;
+  --color-flag-600: #c2334d;
+  --color-flag-700: #a02840;
+
+  /* --- Type ----------------------------------------------------------- */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* --- Elevation: tinted with ink, never neutral grey ------------------ */
+  --shadow-subtle: 0 1px 2px rgba(20, 22, 31, 0.04), 0 1px 3px rgba(20, 22, 31, 0.06);
+  --shadow-raised: 0 2px 4px rgba(20, 22, 31, 0.04), 0 8px 16px -4px rgba(20, 22, 31, 0.08);
+  --shadow-float: 0 4px 8px rgba(20, 22, 31, 0.05), 0 16px 32px -8px rgba(20, 22, 31, 0.12);
+
+  /* --- Motion --------------------------------------------------------- */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-fade-up: fade-up 0.45s var(--ease-out-quint) both;
+  --animate-fade-in: fade-in 0.3s var(--ease-standard) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper-100);
+    color: var(--color-ink-800);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+    letter-spacing: -0.018em;
+    padding-block-end: 0.02em;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a[href],
+  label[for],
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-brass-200);
+    color: var(--color-ink-900);
+  }
+}
+
+@layer components {
+  .ticket {
+    position: relative;
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow-raised);
+  }
+
+  .ticket-seam {
+    position: relative;
+    height: 0;
+    border-top: 2px dashed var(--color-ink-100);
+    margin: 0 -1px;
+  }
+
+  .ticket-seam::before,
+  .ticket-seam::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: var(--color-paper-100);
+    transform: translateY(-50%);
+  }
+
+  .ticket-seam::before { left: -12px; }
+  .ticket-seam::after  { right: -12px; }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-brass-600);
+  }
+
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-ink-100) 15%,
+      var(--color-ink-100) 85%,
+      transparent
+    );
+  }
+
+  .surface-ink {
+    background-color: var(--color-ink-900);
+    background-image:
+      radial-gradient(60rem 30rem at 15% -10%, rgba(176, 125, 37, 0.18), transparent 60%),
+      radial-gradient(40rem 24rem at 95% 0%, rgba(176, 125, 37, 0.09), transparent 55%);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-ink-50) 25%,
+      var(--color-paper-200) 50%,
+      var(--color-ink-50) 75%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 6px;
+  }
+
+  .poster-fallback {
+    background-color: var(--color-ink-800);
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        rgba(176, 125, 37, 0.14) 0px,
+        rgba(176, 125, 37, 0.14) 1px,
+        transparent 1px,
+        transparent 11px
+      ),
+      radial-gradient(24rem 12rem at 30% 0%, rgba(176, 125, 37, 0.2), transparent 70%);
+  }
+
+  .stagger > * { animation: var(--animate-fade-up); }
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger > *:nth-child(6) { animation-delay: 300ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
