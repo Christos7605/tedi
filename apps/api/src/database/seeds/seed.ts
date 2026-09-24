@@ -5,12 +5,6 @@ import { AppDataSource } from '../data-source';
 import { User } from '../../users/entities/user.entity';
 import { Category } from '../../events/entities/category.entity';
 
-/**
- * Spec §3: "θα υπάρχει ενσωματωμένος από την εγκατάσταση ένας χρήστης που
- * θα κατέχει τον ρόλο του διαχειριστή."
- *
- * Idempotent — safe to run repeatedly.
- */
 // Sample categories
 const CATEGORIES: Array<{ slug: string; name: string; nameEl: string }> = [
   { slug: 'music', name: 'Music', nameEl: 'Μουσική' },
@@ -35,7 +29,7 @@ async function seed(): Promise<void> {
 
   try {
     await dataSource.transaction(async (manager) => {
-      // ── Categories ──────────────────────────────────────────────
+      // Categories
       const categoryRepo = manager.getRepository(Category);
       for (const entry of CATEGORIES) {
         const existing = await categoryRepo.findOne({ where: { slug: entry.slug } });
@@ -45,7 +39,7 @@ async function seed(): Promise<void> {
       }
       console.log(`Categories ensured: ${CATEGORIES.length}`);
 
-      // ── Administrator ───────────────────────────────────────────
+      // Admin
       const userRepo = manager.getRepository(User);
       const adminUsername = process.env.ADMIN_USERNAME ?? 'admin';
       const existingAdmin = await userRepo.findOne({ where: { username: adminUsername } });
@@ -72,7 +66,7 @@ async function seed(): Promise<void> {
         country: 'Greece',
         taxId: process.env.ADMIN_TAX_ID ?? '000000000',
         role: UserRole.ADMIN,
-        // The built-in admin needs no approval — it IS the approver.
+        // The built-in admin needs no approval
         status: UserStatus.APPROVED,
       });
 

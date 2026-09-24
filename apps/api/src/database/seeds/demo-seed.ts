@@ -1,4 +1,3 @@
-// apps/api/src/database/seeds/demo-seed.ts
 import 'reflect-metadata';
 import * as bcrypt from 'bcrypt';
 import { promises as fs } from 'node:fs';
@@ -21,25 +20,15 @@ import { Booking } from '../../bookings/entities/booking.entity';
 import { Message } from '../../messages/entities/message.entity';
 import { Interaction } from '../../recommendations/entities/interaction.entity';
 
-/**
- * Wipes the application data and repopulates it with a realistic demonstration
- * dataset, so the project can be handed to someone else in a usable state.
- *
- * The ADMINISTRATOR IS PRESERVED. Everything else — users, events, ticket
- * types, bookings, photos, messages, interactions and trained models — is
- * removed and rebuilt.
- *
- *   npm run seed:demo -w apps/api
- *
- * Safe to run repeatedly. The schema itself is untouched; only rows are
- * replaced, so no migration is needed afterwards.
- */
+// The purpose of the file is to wipe the application data and repopulate it
+// with a realistic dataset, except the admin who is preserved
 
+// We run it using npm run seed:demo -w apps/api
 const PASSWORD = 'Passw0rd!';
 const RATING_VIEW = 2;
 const RATING_BOOKING = 5;
 
-/** Days from now, so the demo data is always in the future. */
+// Days from now so the demo data is always in the future
 const day = (offset: number, hour = 20, minute = 0): Date => {
   const date = new Date();
   date.setDate(date.getDate() + offset);
@@ -277,7 +266,7 @@ const EVENTS: EventSpec[] = [
   },
 ];
 
-/** (attendee, event title, ticket index, quantity) */
+// Attendances (attendee, event title, ticket index, quantity)
 const BOOKINGS: Array<[string, string, number, number]> = [
   ['maria.kosta',    'Athens Jazz Nights: The Quartet Sessions', 0, 2],
   ['maria.kosta',    'Baroque by Candlelight',                   1, 2],
@@ -297,7 +286,7 @@ const BOOKINGS: Array<[string, string, number, number]> = [
   ['maria.kosta',    'Minoan Archaeology Evening Lecture',       0, 2],
 ];
 
-/** (viewer, event title, times viewed) — the cold-start signal of spec §13. */
+// Event views (viewer, event title, times viewed)
 const VIEWS: Array<[string, string, number]> = [
   ['maria.kosta',    'Contemporary Dance: Fragments',            3],
   ['maria.kosta',    'Late Night Electronic Session',            1],
@@ -319,11 +308,10 @@ async function run(): Promise<void> {
 
   try {
     await dataSource.transaction(async (manager) => {
-      // ── 1. Wipe, preserving the administrator ────────────────────
+      // We wipe, the page while preserving the admin
       console.log('Clearing application data...');
 
-      // Order matters: children before parents, even with CASCADE, so the
-      // intent is explicit rather than relying on the schema.
+      // We delete first the children then the parents
       for (const table of [
         'user_factors',
         'event_factors',
@@ -347,11 +335,11 @@ async function run(): Promise<void> {
       );
       console.log(`  removed ${removed.length} non-administrator account(s)`);
 
-      // Restart the human-readable code sequences so the demo starts clean.
+      // We restart the human-readable code sequences so the demo starts clean
       await manager.query(`ALTER SEQUENCE event_code_seq RESTART WITH 1000`);
       await manager.query(`ALTER SEQUENCE booking_code_seq RESTART WITH 500`);
 
-      // ── 2. Users ─────────────────────────────────────────────────
+      // Users
       const admin = await manager.findOne(User, { where: { role: UserRole.ADMIN } });
       if (!admin) {
         throw new Error('No administrator found. Run "npm run seed" first.');
@@ -382,8 +370,7 @@ async function run(): Promise<void> {
         byUsername.set(person.username, await manager.save(User, user));
       }
 
-      // One account left deliberately PENDING, so the approval queue of
-      // spec §4 has something in it on a fresh install.
+      // We leave one account deliberately in pending status
       await manager.save(
         User,
         manager.create(User, {
@@ -406,7 +393,7 @@ async function run(): Promise<void> {
       );
       console.log(`Created ${PEOPLE.length} approved user(s) + 1 awaiting approval`);
 
-      // ── 3. Events and ticket types ───────────────────────────────
+      // Events and ticket types
       const categories = await manager.find(Category);
       const bySlug = new Map(categories.map((entry) => [entry.slug, entry]));
       const eventsByTitle = new Map<string, Event>();
@@ -421,15 +408,7 @@ async function run(): Promise<void> {
         const start = day(spec.startsIn, spec.hour);
         const end = new Date(start.getTime() + spec.durationHours * 3600_000);
 
-        /*
-         * An event that should end up CANCELLED is created as PUBLISHED and
-         * cancelled AFTER its bookings exist.
-         *
-         * The trigger enforce_bookable_event refuses to insert a booking for
-         * an event that is not PUBLISHED — correctly, since spec §7γ forbids
-         * new bookings on a cancelled event. Seeding therefore has to follow
-         * the same sequence a real organizer does: publish, sell, then cancel.
-         */
+        // An event that should end up as cancelled is created as published and cancelled after its bookings exist
         const initialStatus =
           spec.status === EventStatus.CANCELLED ? EventStatus.PUBLISHED : spec.status;
 
@@ -456,7 +435,7 @@ async function run(): Promise<void> {
               .map((slug) => bySlug.get(slug))
               .filter((entry): entry is Category => entry !== undefined),
             publishedAt: initialStatus === EventStatus.DRAFT ? null : new Date(),
-            // Cancellation fields are applied in the dedicated pass below.
+            // Cancellation fields are applied in the dedicated pass below
             cancelledAt: null,
             cancellationReason: null,
           }),
@@ -485,10 +464,7 @@ async function run(): Promise<void> {
       }
       console.log(`Created ${EVENTS.length} event(s) with ticket types`);
 
-      // ── 4. Bookings ──────────────────────────────────────────────
-      // The counters are maintained explicitly here, exactly as the booking
-      // service does inside its transaction, so the CHECK constraints and the
-      // capacity trigger remain satisfied.
+      // Bookings
       let bookingCount = 0;
       for (const [username, title, ticketIndex, quantity] of BOOKINGS) {
         const attendee = byUsername.get(username);
@@ -537,10 +513,7 @@ async function run(): Promise<void> {
       }
       console.log(`Created ${bookingCount} booking(s) with matching interactions`);
 
-      // ── 4b. Cancel the events that should end up cancelled ───────
-      // Mirrors EventsService.cancel + BookingsService.cancelAllForEvent:
-      // bookings are marked, never deleted (spec §7γ), and their seats are
-      // released so the counters stay truthful.
+      // We cancel the events that should end up cancelled
       for (const spec of EVENTS.filter((entry) => entry.status === EventStatus.CANCELLED)) {
         const event = eventsByTitle.get(spec.title);
         if (!event) continue;
@@ -584,7 +557,7 @@ async function run(): Promise<void> {
         );
       }
 
-      // ── 5. Views ─────────────────────────────────────────────────
+      // Event views
       let viewCount = 0;
       for (const [username, title, times] of VIEWS) {
         const viewer = byUsername.get(username);
@@ -603,7 +576,7 @@ async function run(): Promise<void> {
           }),
         );
 
-        // Only when there is no stronger BOOKING signal for the same pair.
+        // Only when there is no stronger booking signal for the same pair
         const existing = await manager.findOne(Interaction, {
           where: { userId: viewer.id, eventId: event.id, source: InteractionSource.BOOKING },
         });
@@ -623,7 +596,7 @@ async function run(): Promise<void> {
       }
       console.log(`Created ${viewCount} view record(s)`);
 
-      // ── 6. Messages ──────────────────────────────────────────────
+      // Messages between the users
       const jazz = eventsByTitle.get('Athens Jazz Nights: The Quartet Sessions')!;
       const eleni = byUsername.get('eleni.markou')!;
       const maria = byUsername.get('maria.kosta')!;
@@ -656,7 +629,6 @@ async function run(): Promise<void> {
         }),
       );
 
-      // The automatic notice of spec §10, for the cancelled screening.
       const cinema = eventsByTitle.get('Rooftop Cinema: Silent Film with Live Score')!;
       const nikos = byUsername.get('nikos.vlachos')!;
       await manager.save(
@@ -677,17 +649,17 @@ async function run(): Promise<void> {
       console.log('Created 3 message(s), including one cancellation notice');
     });
 
-    // ── 7. Uploaded photos ─────────────────────────────────────────
+    // Uploaded photos of events
     const uploadRoot = path.resolve(process.cwd(), 'uploads', 'events');
     try {
       await fs.rm(uploadRoot, { recursive: true, force: true });
       await fs.mkdir(uploadRoot, { recursive: true });
       console.log('Cleared uploaded photos');
     } catch {
-      // Nothing uploaded yet.
+      // Nothing uploaded yet
     }
 
-    // ── Summary ────────────────────────────────────────────────────
+    // Final summary
     const counts = await AppDataSource.query(`
       SELECT
         (SELECT COUNT(*) FROM users)        AS users,

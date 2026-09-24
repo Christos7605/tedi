@@ -1,24 +1,14 @@
-﻿// apps/api/src/database/migrations/1787597260503-SchemaConstraints.ts
-import { MigrationInterface, QueryRunner } from 'typeorm';
+﻿import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Everything the entity decorators cannot express: CHECK constraints,
- * cross-row invariants enforced by triggers, partial unique indexes,
- * and the search indexes behind spec Β§8.
- *
- * These live in the database rather than only in the service layer because a
- * bug, a manual psql session, or a concurrent request must not be able to
- * violate them.
- */
+// The check constraints live in the database rather than only in the service layer 
+// because a bug or a concurrent request should not be able to violate them
 export class SchemaConstraints1787597260503 implements MigrationInterface {
   name = 'SchemaConstraints1787597260503';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
-    // β”€β”€ Extensions β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS pg_trgm`);
     await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS unaccent`);
 
-    // β”€β”€ CHECK constraints: users β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       ALTER TABLE users ADD CONSTRAINT chk_users_email
         CHECK (email ~* '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
@@ -36,7 +26,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         CHECK (longitude IS NULL OR (longitude >= -180 AND longitude <= 180))
     `);
 
-    // β”€β”€ CHECK constraints: events (spec Β§7Ξ΄) β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       ALTER TABLE events ADD CONSTRAINT chk_events_dates
         CHECK (end_date_time > start_date_time)
@@ -58,7 +47,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         CHECK (longitude IS NULL OR (longitude >= -180 AND longitude <= 180))
     `);
 
-    // β”€β”€ CHECK constraints: ticket_types β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       ALTER TABLE ticket_types ADD CONSTRAINT chk_ticket_types_price
         CHECK (price >= 0)
@@ -72,7 +60,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         CHECK (available >= 0 AND available <= quantity)
     `);
 
-    // β”€β”€ CHECK constraints: bookings β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       ALTER TABLE bookings ADD CONSTRAINT chk_bookings_tickets
         CHECK (number_of_tickets > 0)
@@ -82,7 +69,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         CHECK (unit_price >= 0 AND total_cost >= 0)
     `);
 
-    // β”€β”€ CHECK constraints: interactions / models β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       ALTER TABLE interactions ADD CONSTRAINT chk_interactions_identity
         CHECK (
@@ -95,20 +81,16 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         CHECK (num_factors > 0 AND epochs > 0 AND learning_rate > 0 AND regularization >= 0)
     `);
 
-    // β”€β”€ Messages: no self-messaging β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       ALTER TABLE messages ADD CONSTRAINT chk_messages_not_self
         CHECK (sender_id <> recipient_id)
     `);
 
-    // β”€β”€ Partial unique index: one cover photo per event β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       CREATE UNIQUE INDEX uq_event_photos_one_cover
         ON event_photos (event_id) WHERE is_cover = true
     `);
 
-    // β”€β”€ Trigger: SUM(ticket_types.quantity) <= events.capacity β”€β”€β”€β”€
-    // Spec Β§7Ξ±/Β§7Ξ΄. Cannot be a CHECK constraint because it spans rows.
     await queryRunner.query(`
       CREATE OR REPLACE FUNCTION enforce_event_capacity()
       RETURNS TRIGGER AS $$
@@ -147,7 +129,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         FOR EACH ROW EXECUTE FUNCTION enforce_event_capacity()
     `);
 
-    // Lowering events.capacity must not orphan existing allocations.
     await queryRunner.query(`
       CREATE OR REPLACE FUNCTION enforce_capacity_on_event_update()
       RETURNS TRIGGER AS $$
@@ -175,7 +156,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         FOR EACH ROW EXECUTE FUNCTION enforce_capacity_on_event_update()
     `);
 
-    // β”€β”€ Trigger: a booking's ticket type must belong to its event β”€
     await queryRunner.query(`
       CREATE OR REPLACE FUNCTION enforce_booking_ticket_event_match()
       RETURNS TRIGGER AS $$
@@ -202,7 +182,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         FOR EACH ROW EXECUTE FUNCTION enforce_booking_ticket_event_match()
     `);
 
-    // β”€β”€ Trigger: no new bookings on a cancelled event (spec Β§7Ξ³) β”€β”€
     await queryRunner.query(`
       CREATE OR REPLACE FUNCTION enforce_bookable_event()
       RETURNS TRIGGER AS $$
@@ -228,7 +207,6 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
         FOR EACH ROW EXECUTE FUNCTION enforce_bookable_event()
     `);
 
-    // β”€β”€ Search indexes (spec Β§8) β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€β”€
     await queryRunner.query(`
       CREATE INDEX idx_events_search_vector ON events USING GIN (search_vector)
     `);
@@ -241,17 +219,14 @@ export class SchemaConstraints1787597260503 implements MigrationInterface {
     await queryRunner.query(`
       CREATE INDEX idx_events_venue_trgm ON events USING GIN (venue gin_trgm_ops)
     `);
-    // Covers the default browse query: published events, soonest first.
     await queryRunner.query(`
       CREATE INDEX idx_events_published_upcoming
         ON events (start_date_time)
         WHERE status = 'PUBLISHED'
     `);
-    // Price-range filtering joins through ticket_types.
     await queryRunner.query(`
       CREATE INDEX idx_ticket_types_price ON ticket_types (price)
     `);
-    // Unread-badge query (spec Β§10).
     await queryRunner.query(`
       CREATE INDEX idx_messages_unread
         ON messages (recipient_id)

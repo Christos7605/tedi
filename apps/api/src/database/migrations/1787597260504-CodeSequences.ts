@@ -1,12 +1,6 @@
-// apps/api/src/database/migrations/1787597260504-CodeSequences.ts
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Sequences behind the human-readable identifiers in the DTD (EV1024, B501).
- *
- * Start values are cosmetic — they make generated codes look like the ones in
- * the assignment's sample XML rather than starting at 1.
- */
+// Sequences behind the human-readable identifiers in the DTD (EV1024, B501)
 export class CodeSequences1787597260504 implements MigrationInterface {
   name = 'CodeSequences1787597260504';
 

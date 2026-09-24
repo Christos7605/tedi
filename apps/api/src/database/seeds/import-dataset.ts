@@ -1,4 +1,3 @@
-// apps/api/src/database/seeds/import-dataset.ts
 import 'reflect-metadata';
 import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
@@ -6,65 +5,12 @@ import { InteractionSource } from '@tedi/shared';
 import { AppDataSource } from '../data-source';
 import { Interaction } from '../../recommendations/entities/interaction.entity';
 
-/**
- * Imports the e-class dataset into the interactions table, for spec §13
- * ("Για το σκοπό αυτό παρέχεται dataset στο e-class").
- *
- * The archive contains five files. Only two carry interaction signal, which
- * is all Biased Matrix Factorization consumes:
- *
- *   event_interest.csv   user / event / interested / not_interested
- *                        -> the primary rating source
- *   event_attendees.csv  event_id + space-delimited yes/maybe/invited/no
- *                        -> RSVP signal, denser and arguably stronger
- *
- * The other three are deliberately NOT imported:
- *
- *   users.csv        demographics (locale, birthyear, gender, location)
- *   events.csv       coordinates plus 101 word-stem frequency columns
- *   user_friends.csv the social graph
- *
- * All three describe ATTRIBUTES. Matrix factorization learns exclusively from
- * the interaction matrix — who rated what, how highly — and never inspects
- * features of users or items. Importing them would add rows that the
- * algorithm cannot read. (They would matter for a content-based or
- * graph-based recommender, which §13 does not ask for.)
- *
- * ── The rating scale ─────────────────────────────────────────────────
- *
- * BMF minimises squared error against real-valued ratings, so the binary
- * flags are mapped onto an explicit 1-5 scale:
- *
- *   event_interest    interested=1      -> 5   clicked "Interested"
- *                     0, 0              -> 3   shown, reacted to neither
- *                     not_interested=1  -> 1   clicked "Not Interested"
- *
- *   event_attendees   yes               -> 5   said they are going
- *                     maybe             -> 4   said maybe
- *                     invited           -> 3   invited, no response given
- *                     no                -> 1   said they are not going
- *
- * The neutral value is genuinely informative rather than a placeholder: the
- * event WAS shown to the user and they declined to react.
- *
- * Usage — point it at the extracted dataset folder:
- *   npm run import:dataset -w apps/api -- "C:\\path\\to\\dataset"
- *
- * Or at a single CSV:
- *   npm run import:dataset -w apps/api -- "C:\\path\\to\\event_interest.csv"
- */
-
+// After extracting the dataset from eclass, we can run it using: npm run import:dataset -w apps/api -- "path"
+// or for a specific csv file: npm run import:dataset -w apps/api -- "path to file"
 const CHUNK = 1000;
 
-/**
- * event_attendees.csv in the full dataset is ~388 MB, and each row expands
- * into one rating per user across four space-delimited lists — tens of
- * millions of ratings. Reading it whole would exhaust the heap long before
- * the first insert, and a matrix that size is not what this assignment needs.
- *
- * Files above this size are skipped with an explanation. Override with
- * IMPORT_ALLOW_LARGE=1 only if you have specifically prepared for it.
- */
+// Files above this size are skipped due to large size
+// We can override it using IMPORT_ALLOW_LARGE=1
 const MAX_ATTENDEES_BYTES = 40 * 1024 * 1024;
 
 const RATING = {
@@ -83,13 +29,7 @@ interface PairRating {
   occurredAt: Date;
 }
 
-/**
- * Minimal CSV splitter with double-quote support.
- *
- * A dependency would be overkill for these files, but quote handling is
- * included so a quoted field containing a comma cannot silently shift every
- * subsequent column.
- */
+// CSV splitter with double quote support
 function splitCsvLine(line: string): string[] {
   const values: string[] = [];
   let current = '';
@@ -115,7 +55,7 @@ function splitCsvLine(line: string): string[] {
   return values.map((value) => value.trim());
 }
 
-/** Locates a column by any of several accepted names, case-insensitively. */
+// Function that locates a column by any of several accepted names
 function findColumn(header: string[], candidates: string[]): number {
   for (const candidate of candidates) {
     const index = header.indexOf(candidate);
@@ -134,13 +74,10 @@ async function readCsv(filePath: string): Promise<{ header: string[]; rows: stri
   };
 }
 
-// ── event_interest.csv ──────────────────────────────────────────────
-
+// File event_interest.csv
 async function parseEventInterest(filePath: string): Promise<PairRating[]> {
   const { header, rows } = await readCsv(filePath);
 
-  // Column names are matched rather than positions, so the instructor's
-  // reshaped file imports whether or not it kept Kaggle's exact header.
   const userCol = findColumn(header, ['user', 'user_id', 'userid']);
   const eventCol = findColumn(header, ['event', 'event_id', 'eventid']);
   const interestedCol = findColumn(header, ['interested']);
@@ -187,8 +124,7 @@ async function parseEventInterest(filePath: string): Promise<PairRating[]> {
   return results;
 }
 
-// ── event_attendees.csv ─────────────────────────────────────────────
-
+// File event_attendees.csv
 async function parseEventAttendees(filePath: string): Promise<PairRating[]> {
   const { header, rows } = await readCsv(filePath);
 
@@ -199,8 +135,6 @@ async function parseEventAttendees(filePath: string): Promise<PairRating[]> {
     );
   }
 
-  // Each of these columns holds a SPACE-DELIMITED list of user ids, so one
-  // CSV row expands into many (user, event) ratings.
   const listColumns: Array<{ index: number; rating: number }> = [
     { index: findColumn(header, ['yes']), rating: RATING.ATTENDING },
     { index: findColumn(header, ['maybe']), rating: RATING.MAYBE },
@@ -234,15 +168,7 @@ async function parseEventAttendees(filePath: string): Promise<PairRating[]> {
   return results;
 }
 
-// ── Import ──────────────────────────────────────────────────────────
-
-/**
- * Resolves the target path.
- *
- * npm run -w apps/api executes with cwd = apps/api, so a path the user typed
- * relative to the repository root would not resolve. We therefore also try
- * two directories up before giving in.
- */
+// Function that resolves the import path
 async function resolvePath(target: string): Promise<string> {
   const direct = path.resolve(target);
   try {
@@ -325,10 +251,7 @@ async function importDataset(target: string): Promise<void> {
     throw new Error('No usable rows were found');
   }
 
-  // One rating per (user, event). Where the two files disagree — say a user
-  // clicked "Not Interested" but later RSVP'd yes — keep the MAXIMUM, on the
-  // same principle used for local views vs bookings: the stronger positive
-  // signal is the more reliable one.
+  // One rating per (user, event)
   const best = new Map<string, PairRating>();
   for (const row of collected) {
     const key = `${row.userRef}\u0000${row.eventRef}`;
@@ -346,7 +269,6 @@ async function importDataset(target: string): Promise<void> {
   const repo = dataSource.getRepository(Interaction);
 
   try {
-    // Re-running should replace, not accumulate.
     const removed = await repo.delete({ source: InteractionSource.IMPORTED });
     if (removed.affected) {
       console.log(`Removed ${removed.affected} previously imported row(s).`);
@@ -358,9 +280,6 @@ async function importDataset(target: string): Promise<void> {
     for (const row of deduped) {
       buffer.push(
         repo.create({
-          // Dataset entities have no local rows, so they are recorded through
-          // the external reference columns. See TrainingService.persistFactors
-          // for why their factors are trained but not stored.
           userId: null,
           eventId: null,
           externalUserRef: row.userRef,
