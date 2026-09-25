@@ -1,48 +1,3 @@
-/**
- * Biased Matrix Factorization, implemented from scratch (spec §13:
- * "ο οποίος θα υλοποιηθεί εκ του μηδενός").
- *
- * No machine-learning library, and deliberately no NestJS or TypeORM imports
- * either — this file is pure numerics, so it can be reasoned about, unit
- * tested, and explained independently of the web application around it.
- *
- * ── The model ────────────────────────────────────────────────────────
- *
- * Plain matrix factorization approximates the rating matrix R ≈ P·Qᵀ. That
- * forces every deviation from zero to be explained by the interaction term,
- * even when the real cause is simply that a user rates generously or that an
- * event is broadly popular. Biased MF pulls those two effects out separately:
- *
- *     r̂(u,i) = μ + b_u + b_i + p_u · q_i
- *
- *   μ    global mean rating — the best possible constant prediction
- *   b_u  user bias — how far this user's ratings sit from μ
- *   b_i  item bias — how far this event's ratings sit from μ
- *   p_u  latent taste vector of user u        (length = numFactors)
- *   q_i  latent attribute vector of event i   (length = numFactors)
- *
- * ── Learning ─────────────────────────────────────────────────────────
- *
- * We minimise regularised squared error over the OBSERVED entries only:
- *
- *     min Σ (r - r̂)² + λ(b_u² + b_i² + ‖p_u‖² + ‖q_i‖²)
- *
- * by stochastic gradient descent. For each observed rating, with e = r - r̂:
- *
- *     b_u ← b_u + γ(e - λ·b_u)
- *     b_i ← b_i + γ(e - λ·b_i)
- *     p_u ← p_u + γ(e·q_i - λ·p_u)
- *     q_i ← q_i + γ(e·p_u - λ·q_i)
- *
- * The λ terms shrink parameters toward zero, which matters enormously here:
- * an event with a single rating would otherwise get a bias fitted perfectly
- * to that one point.
- *
- * IMPORTANT: p_u must be read BEFORE q_i is updated, otherwise the q update
- * uses the already-moved p and the two updates are no longer simultaneous
- * gradient steps. See the comment at the update site.
- */
-
 // Rating interface
 export interface Rating {
   userIndex: number;
@@ -71,20 +26,6 @@ export interface BiasedMfOptions {
   maxRating: number;
 }
 
-/**
- * Defaults chosen empirically against a synthetic matrix with known factors.
- *
- * Two of these are counter-intuitive and worth understanding:
- *
- *  - learningRate 0.015, not 0.005. SGD on this objective plateaus early:
- *    the biases converge quickly and validation RMSE flattens while the
- *    latent factors are still near their random initialisation. Too small a
- *    step never escapes that plateau.
- *
- *  - earlyStoppingPatience 30, not 5-10. Because of the same plateau, an
- *    aggressive patience stops during it and returns a bias-only model —
- *    measurably worse (20% better than baseline instead of 70%).
- */
 // Default options chosen empirically
 export const DEFAULT_MF_OPTIONS: BiasedMfOptions = {
   numFactors: 16,
