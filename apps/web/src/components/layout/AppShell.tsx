@@ -20,7 +20,7 @@ export function AppShell({
       )}
       <footer className="border-t border-ink-100/80 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-ink-400 sm:flex-row sm:px-6 lg:px-8">
-          <p>Box Office — event management and electronic ticket booking</p>
+          <p>Box Office - event management and electronic ticket booking</p>
           <p className="code">Web Application Technologies</p>
         </div>
       </footer>

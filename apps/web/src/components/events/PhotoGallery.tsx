@@ -49,7 +49,7 @@ export function PhotoGallery({
             <img
               key={filename}
               src={eventPhotoUrl(eventId, filename) ?? ''}
-              alt={`${title} — photo ${position + 1} of ${photos.length}`}
+              alt={`${title} - photo ${position + 1} of ${photos.length}`}
               className={cn(
                 'absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
                 position === index ? 'opacity-100' : 'opacity-0',

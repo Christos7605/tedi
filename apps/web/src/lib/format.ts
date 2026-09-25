@@ -20,13 +20,13 @@ export function formatDate(iso: string | Date): string {
 }
 
 export function formatPrice(value: number | null): string {
-  if (value === null) return '—';
+  if (value === null) return '-';
   if (value === 0) return 'Δωρεάν';
   return currencyFormatter.format(value);
 }
 
 export function formatPriceRange(min: number | null, max: number | null): string {
-  if (min === null) return '—';
+  if (min === null) return '-';
   if (max === null || min === max) return formatPrice(min);
   return `${formatPrice(min)} – ${formatPrice(max)}`;
 }

@@ -19,7 +19,7 @@ export class CreateBookingDto {
   numberOfTickets!: number;
 
   // Ensure the booking is confirmed first before processing it
-  @ApiProperty({ enum: [true], description: 'Must be true — booking is irreversible' })
+  @ApiProperty({ enum: [true], description: 'Must be true - booking is irreversible' })
   @Equals(true, { message: 'The booking must be explicitly confirmed' })
   confirmed!: true;
 }

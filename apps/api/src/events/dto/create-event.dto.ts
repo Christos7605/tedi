@@ -49,7 +49,7 @@ export class CreateEventDto {
   @MaxLength(200)
   title!: string;
 
-  @ApiProperty({ type: [String], description: 'DTD Category+ — at least one' })
+  @ApiProperty({ type: [String], description: 'DTD Category+ - at least one' })
   @IsArray()
   @ArrayMinSize(1, { message: 'Select at least one category' })
   @ArrayMaxSize(5)
@@ -86,7 +86,7 @@ export class CreateEventDto {
   @MaxLength(100)
   country!: string;
 
-  @ApiPropertyOptional({ description: 'DTD GeoLocation — optional, but paired' })
+  @ApiPropertyOptional({ description: 'DTD GeoLocation - optional, but paired' })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
@@ -110,7 +110,7 @@ export class CreateEventDto {
   @IsISO8601({ strict: true })
   endDateTime!: string;
 
-  @ApiProperty({ minimum: 1, description: 'Total capacity — spec §7δ' })
+  @ApiProperty({ minimum: 1, description: 'Total capacity - spec §7δ' })
   @Type(() => Number)
   @IsInt()
   @Min(1)
@@ -123,7 +123,7 @@ export class CreateEventDto {
   @MaxLength(10_000)
   description!: string;
 
-  @ApiProperty({ type: [TicketTypeInputDto], description: 'DTD TicketType+ — at least one' })
+  @ApiProperty({ type: [TicketTypeInputDto], description: 'DTD TicketType+ - at least one' })
   @IsArray()
   @ArrayMinSize(1, { message: 'Define at least one ticket type' })
   @ArrayMaxSize(20)

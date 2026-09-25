@@ -45,7 +45,7 @@ async function seed(): Promise<void> {
       const existingAdmin = await userRepo.findOne({ where: { username: adminUsername } });
 
       if (existingAdmin) {
-        console.log(`Administrator "${adminUsername}" already exists — skipping.`);
+        console.log(`Administrator "${adminUsername}" already exists - skipping.`);
         return;
       }
 

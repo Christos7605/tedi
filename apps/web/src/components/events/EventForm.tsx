@@ -363,7 +363,7 @@ export function EventForm({
               <div>
                 <h3 className="text-sm font-semibold tracking-tight text-ink-900">Ticket types</h3>
                 <p className="mt-0.5 text-xs text-ink-400">
-                  Name them whatever suits — Early Bird, Student, VIP. At least one is required.
+                  Name them whatever suits - Early Bird, Student, VIP. At least one is required.
                 </p>
               </div>
               <Button

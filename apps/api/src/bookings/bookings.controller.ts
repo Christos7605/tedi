@@ -41,7 +41,7 @@ export class BookingsController {
 
   // Endpoint for a creator of an event to view all bookings associated with it
   @Get('events/:eventId/bookings')
-  @ApiOperation({ summary: 'Bookings for an event — organizer or admin only' })
+  @ApiOperation({ summary: 'Bookings for an event - organizer or admin only' })
   findForEvent(
     @Param('eventId', ParseUUIDPipe) eventId: string,
     @Query() pagination: PaginationDto,

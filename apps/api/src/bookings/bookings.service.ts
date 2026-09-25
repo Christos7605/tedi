@@ -58,7 +58,7 @@ export class BookingsService {
 
       // Check that the event is not canceled, is published, has not started and we are not the organizer
       if (event.status === EventStatus.CANCELLED) {
-        throw new ConflictException('This event has been cancelled — no new bookings are accepted');
+        throw new ConflictException('This event has been cancelled - no new bookings are accepted');
       }
       if (event.status !== EventStatus.PUBLISHED) {
         throw new ConflictException('This event is not open for bookings');

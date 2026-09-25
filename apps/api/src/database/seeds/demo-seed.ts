@@ -115,7 +115,7 @@ const EVENTS: EventSpec[] = [
   },
   {
     organizer: 'nikos.vlachos',
-    title: 'Modern Web Architecture — Full Day Workshop',
+    title: 'Modern Web Architecture - Full Day Workshop',
     categories: ['technology', 'workshop', 'education'],
     eventType: 'Workshop',
     venue: 'Impact Hub Athens', address: 'Karaiskaki 28', city: 'Athens',
@@ -193,7 +193,7 @@ const EVENTS: EventSpec[] = [
   },
   {
     organizer: 'giorgos.petrou',
-    title: 'Coastal Trail Run — 12km',
+    title: 'Coastal Trail Run - 12km',
     categories: ['sports'],
     eventType: 'Sports',
     venue: 'Rio Beachfront', address: 'Akti Dymaion', city: 'Patras',
@@ -273,8 +273,8 @@ const BOOKINGS: Array<[string, string, number, number]> = [
   ['maria.kosta',    'Rooftop Cinema: Silent Film with Live Score', 0, 2],
   ['nikos.vlachos',  'Athens Jazz Nights: The Quartet Sessions', 2, 4],
   ['sofia.dimou',    'Athens Jazz Nights: The Quartet Sessions', 1, 1],
-  ['thanos.rigas',   'Modern Web Architecture — Full Day Workshop', 1, 1],
-  ['giorgos.petrou', 'Modern Web Architecture — Full Day Workshop', 0, 2],
+  ['thanos.rigas',   'Modern Web Architecture - Full Day Workshop', 1, 1],
+  ['giorgos.petrou', 'Modern Web Architecture - Full Day Workshop', 0, 2],
   ['eleni.markou',   'Open Data Conference 2026',                0, 3],
   ['maria.kosta',    'Open Data Conference 2026',                1, 1],
   ['giorgos.petrou', 'Thessaloniki Street Food Festival',        1, 2],
@@ -282,7 +282,7 @@ const BOOKINGS: Array<[string, string, number, number]> = [
   ['nikos.vlachos',  'Contemporary Dance: Fragments',            0, 2],
   ['eleni.markou',   'Cretan Wine Harvest Weekend',              1, 2],
   ['sofia.dimou',    'Minoan Archaeology Evening Lecture',       0, 1],
-  ['thanos.rigas',   'Coastal Trail Run — 12km',                 0, 1],
+  ['thanos.rigas',   'Coastal Trail Run - 12km',                 0, 1],
   ['maria.kosta',    'Minoan Archaeology Evening Lecture',       0, 2],
 ];
 
@@ -295,11 +295,11 @@ const VIEWS: Array<[string, string, number]> = [
   ['sofia.dimou',    'Open Data Conference 2026',                1],
   ['nikos.vlachos',  'Thessaloniki Street Food Festival',        2],
   ['nikos.vlachos',  'Baroque by Candlelight',                   1],
-  ['giorgos.petrou', 'Coastal Trail Run — 12km',                 5],
+  ['giorgos.petrou', 'Coastal Trail Run - 12km',                 5],
   ['giorgos.petrou', 'Athens Jazz Nights: The Quartet Sessions', 1],
   ['thanos.rigas',   'Minoan Archaeology Evening Lecture',       3],
   ['thanos.rigas',   'Open Data Conference 2026',                2],
-  ['eleni.markou',   'Modern Web Architecture — Full Day Workshop', 2],
+  ['eleni.markou',   'Modern Web Architecture - Full Day Workshop', 2],
   ['eleni.markou',   'Contemporary Dance: Fragments',            1],
 ];
 
@@ -553,7 +553,7 @@ async function run(): Promise<void> {
         );
 
         console.log(
-          `Cancelled "${spec.title}" — ${affected.length} booking(s) marked and seats released`,
+          `Cancelled "${spec.title}" - ${affected.length} booking(s) marked and seats released`,
         );
       }
 
@@ -608,7 +608,7 @@ async function run(): Promise<void> {
           recipientId: eleni.id,
           eventId: jazz.id,
           subject: 'Step-free access to the venue',
-          body: 'Hello — is there step-free access to the club, and are the table seats reachable without stairs? Thank you.',
+          body: 'Hello - is there step-free access to the club, and are the table seats reachable without stairs? Thank you.',
           kind: MessageKind.DIRECT,
           createdAt: new Date(Date.now() - 3 * 86_400_000),
         }),
@@ -622,7 +622,7 @@ async function run(): Promise<void> {
           eventId: jazz.id,
           parentId: question.id,
           subject: 'Re: Step-free access to the venue',
-          body: 'Hello Maria. Yes — there is a ramp at the side entrance on Trivonianou and the table seating is all on the ground floor. Tell the door staff and they will show you the way.',
+          body: 'Hello Maria. Yes - there is a ramp at the side entrance on Trivonianou and the table seating is all on the ground floor. Tell the door staff and they will show you the way.',
           kind: MessageKind.DIRECT,
           readAt: new Date(Date.now() - 2 * 86_400_000),
           createdAt: new Date(Date.now() - 2.5 * 86_400_000),

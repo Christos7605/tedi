@@ -150,7 +150,7 @@ function AdminExportsPage() {
                 <Alert tone={completeExpired.data.completed > 0 ? 'success' : 'info'}>
                   {completeExpired.data.completed > 0
                     ? `${completeExpired.data.completed} event(s) marked as finished.`
-                    : 'Nothing to close — every published event is still upcoming.'}
+                    : 'Nothing to close - every published event is still upcoming.'}
                 </Alert>
               </div>
             )}

@@ -95,7 +95,7 @@ export class TrainingService {
       await modelRepo.save(model);
 
       this.logger.log(
-        `Model v${version} ready in ${durationMs}ms — ` +
+        `Model v${version} ready in ${durationMs}ms - ` +
           `train RMSE ${trained.trainRmse.toFixed(4)}, ` +
           `validation RMSE ${trained.validationRmse?.toFixed(4) ?? 'n/a'} ` +
           `(baseline ${baselineRmse.toFixed(4)})`,

@@ -1,4 +1,4 @@
-# build.ps1 — Παράγει το PDF από το report.html
+# build.ps1 - Παράγει το PDF από το report.html
 #
 # Προαπαιτούμενο (μία φορά):
 #   winget install wkhtmltopdf.wkhtmltopdf

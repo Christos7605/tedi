@@ -214,7 +214,7 @@ function ManageEventPage() {
       {data.status === EventStatus.DRAFT && (
         <div className="mb-6">
           <Alert tone="warning" title="Not published">
-            Only you can see this event. Publish it to open bookings — you will still be able to
+            Only you can see this event. Publish it to open bookings - you will still be able to
             edit the details afterwards.
           </Alert>
         </div>
@@ -299,7 +299,7 @@ function ManageEventPage() {
         busy={publish.isPending}
         error={dialogError(publish)}
         title="Publish this event?"
-        description="It becomes visible to everyone and bookings open immediately. You can still edit the details, but publishing cannot be undone — a published event can only be cancelled."
+        description="It becomes visible to everyone and bookings open immediately. You can still edit the details, but publishing cannot be undone - a published event can only be cancelled."
         confirmLabel="Publish"
       />
 

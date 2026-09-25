@@ -152,7 +152,7 @@ function AdminUserDetailPage() {
                 </Fact>
                 <Fact label="Role">{isAdmin ? 'Administrator' : 'Registered user'}</Fact>
                 <Fact label="Address">{data.address}</Fact>
-                <Fact label="Postal code">{data.postalCode ?? '—'}</Fact>
+                <Fact label="Postal code">{data.postalCode ?? '-'}</Fact>
                 <Fact label="City">{data.city}</Fact>
                 <Fact label="Country">{data.country}</Fact>
                 <Fact label="Coordinates">
@@ -161,7 +161,7 @@ function AdminUserDetailPage() {
                       {data.latitude.toFixed(5)}, {data.longitude.toFixed(5)}
                     </span>
                   ) : (
-                    '—'
+                    '-'
                   )}
                 </Fact>
               </dl>

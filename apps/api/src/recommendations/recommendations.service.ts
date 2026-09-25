@@ -101,7 +101,7 @@ export class RecommendationsService {
           Number(score.toFixed(4)),
           factor
             ? `Προβλεπόμενη βαθμολογία ${score.toFixed(2)} / 5 (μοντέλο v${model.version})`
-            : `Εκτίμηση ${score.toFixed(2)} / 5 — νέα εκδήλωση χωρίς ιστορικό (μοντέλο v${model.version})`,
+            : `Εκτίμηση ${score.toFixed(2)} / 5 - νέα εκδήλωση χωρίς ιστορικό (μοντέλο v${model.version})`,
         ),
       );
     }
@@ -186,7 +186,7 @@ export class RecommendationsService {
         return this.toRecommendation(
           event,
           count,
-          count > 0 ? `Δημοφιλής — ${count} κρατήσεις` : 'Προσεχής εκδήλωση',
+          count > 0 ? `Δημοφιλής - ${count} κρατήσεις` : 'Προσεχής εκδήλωση',
         );
       })
       .sort((a, b) => b.score - a.score || a.startDateTime.localeCompare(b.startDateTime))

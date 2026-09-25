@@ -136,7 +136,7 @@ export class EventsController {
   // Endpoint for an organizer to delete his event, before the first booking happens
   @Delete(':id')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Delete an event — only before any booking' })
+  @ApiOperation({ summary: 'Delete an event - only before any booking' })
   @ApiResponse({ status: 409, description: 'The event already has bookings' })
   remove(
     @Param('id', ParseUUIDPipe) id: string,

@@ -287,7 +287,7 @@ export class EventsService {
     });
 
     this.logger.log(
-      `Event cancelled: ${event.code} — ${notifiedAttendeeIds.length} attendee(s) affected`,
+      `Event cancelled: ${event.code} - ${notifiedAttendeeIds.length} attendee(s) affected`,
     );
     // Return the event details as well as the attendees affected by it
     return { event: await this.findOneDetail(id), notifiedAttendeeIds };

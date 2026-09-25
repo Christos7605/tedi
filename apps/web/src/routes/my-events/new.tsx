@@ -69,7 +69,7 @@ function NewEventPage() {
 
       <div className="mb-6">
         <Alert tone="info" title="Ticket types are yours to define">
-          Name them however you like — General Admission, Early Bird, Student, VIP. Their combined
+          Name them however you like - General Admission, Early Bird, Student, VIP. Their combined
           quantity may not exceed the event's capacity.
         </Alert>
       </div>

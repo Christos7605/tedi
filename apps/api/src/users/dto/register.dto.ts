@@ -85,7 +85,7 @@ export class RegisterDto {
   @MaxLength(100)
   country!: string;
 
-  @ApiPropertyOptional({ description: 'Geographic location — spec §2' })
+  @ApiPropertyOptional({ description: 'Geographic location - spec §2' })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()

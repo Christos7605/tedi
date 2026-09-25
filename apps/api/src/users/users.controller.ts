@@ -24,7 +24,7 @@ export class UsersController {
   // Endpoint for an admin to get the list of users
   @Get()
   @Roles(UserRole.ADMIN)
-  @ApiOperation({ summary: 'User list — administrator only' })
+  @ApiOperation({ summary: 'User list - administrator only' })
   findAll(@Query() query: UserQueryDto): Promise<Paginated<AdminUser>> {
     return this.users.findAll(query);
   }
@@ -32,7 +32,7 @@ export class UsersController {
   // Endpoint for an admin to get the details of a user
   @Get(':id')
   @Roles(UserRole.ADMIN)
-  @ApiOperation({ summary: 'Details of one user — administrator only' })
+  @ApiOperation({ summary: 'Details of one user - administrator only' })
   findOne(@Param('id', ParseUUIDPipe) id: string): Promise<AdminUser> {
     return this.users.findOneForAdmin(id);
   }

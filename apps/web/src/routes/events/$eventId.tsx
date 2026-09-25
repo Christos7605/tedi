@@ -98,7 +98,7 @@ function EventDetailPage() {
           <section>
             <h2 className="mb-1 font-display text-lg font-bold">Where</h2>
             <p className="mb-4 text-sm text-ink-500">
-              {data.venue} — {data.address}, {data.city}
+              {data.venue} - {data.address}, {data.city}
             </p>
             {data.latitude !== null && data.longitude !== null ? (
               <EventMap
