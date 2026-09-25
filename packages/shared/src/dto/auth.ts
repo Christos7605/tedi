@@ -1,18 +1,17 @@
-// packages/shared/src/dto/auth.ts
 import { z } from 'zod';
 import { UserRole, UserStatus } from '../enums';
 
-/** Greek ΑΦΜ is 9 digits; allow a little slack for non-Greek tax numbers. */
+// Range for ΑΦΜ
 const taxId = z.string().regex(/^[0-9]{9,20}$/, 'ΑΦΜ must be 9–20 digits');
 
 const password = z
   .string()
   .min(8, 'Password must be at least 8 characters')
-  .max(72, 'Password must be at most 72 characters') // bcrypt truncates beyond 72 bytes
+  .max(72, 'Password must be at most 72 characters')
   .regex(/[A-Za-z]/, 'Password must contain a letter')
   .regex(/[0-9]/, 'Password must contain a digit');
 
-/** Spec §2 — every field the registration form must collect. */
+// Every field the we collect for the registration form
 export const RegisterSchema = z
   .object({
     username: z
@@ -49,7 +48,7 @@ export type LoginInput = z.infer<typeof LoginSchema>;
 export const RefreshSchema = z.object({ refreshToken: z.string().min(1) });
 export type RefreshInput = z.infer<typeof RefreshSchema>;
 
-/** The authenticated user's own view of their account. */
+// The authenticated user's own view of their account 
 export const UserProfileSchema = z.object({
   id: z.string().uuid(),
   username: z.string(),
@@ -77,7 +76,7 @@ export const AuthTokensSchema = z.object({
 });
 export type AuthTokens = z.infer<typeof AuthTokensSchema>;
 
-/** Spec §2: the page shown after a successful registration. */
+// The page shown after a successful registration
 export const RegistrationResultSchema = z.object({
   id: z.string().uuid(),
   username: z.string(),
@@ -92,7 +91,7 @@ export const UsernameAvailabilitySchema = z.object({
 });
 export type UsernameAvailability = z.infer<typeof UsernameAvailabilitySchema>;
 
-/** Spec §4: the admin's row in the user list, plus review audit fields. */
+// The admin's row in the user list and the review audit fields
 export const AdminUserSchema = UserProfileSchema.extend({
   reviewedAt: z.string().nullable(),
   rejectionReason: z.string().nullable(),

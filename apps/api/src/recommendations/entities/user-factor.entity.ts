@@ -3,7 +3,6 @@ import { BaseEntity } from '../../common/entities/base.entity';
 import { User } from '../../users/entities/user.entity';
 import { RecommendationModel } from './recommendation-model.entity';
 
-/** Latent vector p_u and bias b_u for one user, under one model version. */
 // Maps the class to user_factors table and inherits the 3 fields from BaseEntity
 @Entity('user_factors')
 @Unique('uq_user_factors_model_user', ['modelId', 'userId'])
